@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B1933"/><stop offset=".55" stop-color="#143A75"/><stop offset="1" stop-color="#081326"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="br" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9A6B42"/><stop offset=".5" stop-color="#D4A373"/><stop offset="1" stop-color="#F2D0A4"/></linearGradient>
+  </defs>
+  <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="url(#bg)" stroke="url(#sky)" stroke-width="3.2"/>
+  <polygon points="50,11 85,30.5 85,69.5 50,89 15,69.5 15,30.5" fill="none" stroke="url(#br)" stroke-width="1.2" opacity=".7"/>
+  <path d="M25 69V32H33.5L46 50.5L58.5 32H66.5V69H58.5V45.5L46 63.5L33.5 45.5V69H25Z" fill="#F8FAFC"/>
+  <path d="M62 50L77 32H85L69.5 50.5L85.5 69H76.5L62 50Z" fill="url(#sky)"/>
+  <circle cx="50" cy="21" r="3" fill="url(#br)"/>
+</svg>
