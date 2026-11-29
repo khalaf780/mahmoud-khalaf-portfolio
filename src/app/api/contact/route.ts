@@ -1,0 +1,43 @@
+import { NextResponse } from "next/server";
+import { contactSchema } from "@/lib/validate";
+import { clientIp, hashIp } from "@/lib/ip";
+import { devStore, supabase } from "@/lib/supabase";
+
+export const runtime = "nodejs";
+
+export async function POST(req: Request) {
+  let json: unknown;
+  try {
+    json = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "bad_json" }, { status: 400 });
+  }
+
+  const parsed = contactSchema.safeParse(json);
+  if (!parsed.success) {
+    return NextResponse.json({ ok: false, error: "invalid", fields: parsed.error.flatten().fieldErrors }, { status: 422 });
+  }
+  const { website, ...data } = parsed.data;
+  if (website) return NextResponse.json({ ok: true }); // bot: pretend success, store nothing
+
+  const ip_hash = hashIp(clientIp(req.headers));
+  const row = { ...data, ip_hash };
+
+  const db = supabase();
+  if (db) {
+    const { error } = await db.from("contact_messages").insert(row); // RLS insert-only, trigger rate-limits
+    if (error) {
+      const limited = error.message.includes("rate_limit_exceeded");
+      return NextResponse.json({ ok: false, error: limited ? "rate_limited" : "db_error" }, { status: limited ? 429 : 502 });
+    }
+    return NextResponse.json({ ok: true });
+  }
+
+  if (devStore.enabled()) {
+    if (devStore.recent("contact", ip_hash) >= 5) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+    devStore.addContact(row);
+    return NextResponse.json({ ok: true, dev: true });
+  }
+
+  return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
+}
