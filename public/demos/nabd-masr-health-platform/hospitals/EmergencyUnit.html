@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الطوارئ - نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }</style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <nav class="bg-indigo-700 shadow-md sticky top-0 z-50 text-white border-b-4 border-rose-500">
+        <div class="max-w-[90rem] mx-auto px-2 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center shrink-0">
+                    <svg class="w-7 h-7 text-indigo-200 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    <span class="font-bold text-lg tracking-tight hidden sm:block">بوابة <span class="text-indigo-200">المستشفى</span></span>
+                </div>
+                
+                <div class="hidden xl:flex flex-wrap justify-center items-center gap-1 text-[13px] font-bold">
+                    <a href="HospitalDashboard.html" class="hover:bg-indigo-600 px-2 py-1.5 rounded text-indigo-100 hover:text-white transition">الرئيسية</a>
+                    <a href="BedsManagement.html" class="hover:bg-indigo-600 px-2 py-1.5 rounded text-indigo-100 hover:text-white transition">الأسرة</a>
+                    <a href="OperationsRoom.html" class="hover:bg-indigo-600 px-2 py-1.5 rounded text-indigo-100 hover:text-white transition">العمليات</a>
+                    <a href="EmergencyUnit.html" class="bg-rose-600 shadow-inner px-2 py-1.5 rounded text-white">الطوارئ (ER)</a>
+                    <a href="TriageSystem.html" class="hover:bg-indigo-600 px-2 py-1.5 rounded text-indigo-100 hover:text-white transition">الفرز الطبي</a>
+                    <a href="BloodBank.html" class="hover:bg-indigo-600 px-2 py-1.5 rounded text-indigo-100 hover:text-white transition">بنك الدم</a>
+                    <a href="NICUManagement.html" class="hover:bg-indigo-600 px-2 py-1.5 rounded text-indigo-100 hover:text-white transition">الحضانات</a>
+                    <a href="DischargeSummary.html" class="hover:bg-indigo-600 px-2 py-1.5 rounded text-indigo-100 hover:text-white transition">ملخص الخروج</a>
+                </div>
+                
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../index.html" class="hidden xl:block text-xs bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded font-bold transition shadow-sm">خروج</a>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="xl:hidden text-white hover:text-indigo-200 focus:outline-none p-1">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-indigo-800 border-t border-rose-500 shadow-xl max-h-[75vh] overflow-y-auto">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="HospitalDashboard.html" class="hover:bg-indigo-700 block px-4 py-3 rounded-lg text-base font-medium transition">الرئيسية</a>
+                <a href="BedsManagement.html" class="hover:bg-indigo-700 block px-4 py-3 rounded-lg text-base font-medium transition">إدارة الأسرة</a>
+                <a href="OperationsRoom.html" class="hover:bg-indigo-700 block px-4 py-3 rounded-lg text-base font-medium transition">غرف العمليات</a>
+                <a href="EmergencyUnit.html" class="bg-rose-600 block px-4 py-3 rounded-lg text-base font-bold shadow-inner">الطوارئ (ER)</a>
+                <a href="TriageSystem.html" class="hover:bg-indigo-700 block px-4 py-3 rounded-lg text-base font-medium transition">الفرز الطبي (Triage)</a>
+                <a href="BloodBank.html" class="hover:bg-indigo-700 block px-4 py-3 rounded-lg text-base font-medium transition">بنك الدم</a>
+                <a href="NICUManagement.html" class="hover:bg-indigo-700 block px-4 py-3 rounded-lg text-base font-medium transition">الحضانات (NICU)</a>
+                <a href="DischargeSummary.html" class="hover:bg-indigo-700 block px-4 py-3 rounded-lg text-base font-medium transition">ملخص الخروج</a>
+                <hr class="border-indigo-600 my-2">
+                <a href="../index.html" class="bg-rose-600 hover:bg-rose-700 block text-center px-4 py-3 rounded-lg text-base font-bold transition">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full">
+        
+        <div class="bg-rose-600 rounded-3xl shadow-xl p-8 sm:p-12 text-center text-white mb-8 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 flex justify-center items-center pointer-events-none">
+                <svg class="w-64 h-64" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-4 relative z-10">استقبال الطوارئ السريع</h1>
+            <p class="text-rose-100 text-lg mb-8 relative z-10">أدخل الرقم القومي للمريض (أو استخدم بصمة الإصبع إذا كان فاقداً للوعي) لاستخراج البيانات الحيوية فوراً.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-2xl mx-auto relative z-10">
+                <input type="text" id="er-nid" maxlength="14" class="w-full text-slate-800 border-none rounded-xl px-6 py-4 outline-none focus:ring-4 focus:ring-rose-300 font-mono text-xl text-center sm:text-right shadow-inner" placeholder="الرقم القومي (14 رقم)">
+                <button id="er-search-btn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 px-10 rounded-xl transition shadow-lg whitespace-nowrap text-lg">
+                    استرجاع البيانات
+                </button>
+            </div>
+        </div>
+
+        <!-- البيانات الحيوية (تظهر بعد البحث) -->
+        <div id="er-data" class="hidden animate-fade-in-up">
+            <div class="bg-white rounded-3xl shadow-lg border-2 border-rose-200 overflow-hidden">
+                <div class="bg-rose-50 p-6 border-b border-rose-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 id="er-name" class="text-2xl font-bold text-slate-800">...</h2>
+                        <p id="er-dob" class="text-slate-500 font-mono">...</p>
+                    </div>
+                    <button class="bg-rose-600 hover:bg-rose-700 text-white px-6 py-2 rounded-lg font-bold shadow transition flex items-center gap-2">
+                        تسجيل كحالة طوارئ
+                    </button>
+                </div>
+                
+                <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 text-center">
+                        <p class="text-slate-500 font-bold mb-2">فصيلة الدم</p>
+                        <p id="er-blood" class="text-5xl font-extrabold text-rose-600 font-mono">O+</p>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 md:col-span-2">
+                        <p class="text-slate-500 font-bold mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            تنبيهات طبية حرجة
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                                <span class="font-bold text-slate-800">حساسية:</span> <span id="er-allergy" class="text-rose-600 font-bold">البنسلين</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                <span class="font-bold text-slate-800">أمراض مزمنة:</span> <span id="er-chronic" class="text-slate-600">السكري (النوع الأول)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/EmergencyUnit.js"></script>
+    <style>
+        .animate-fade-in-up { animation: fadeInUp 0.4s ease-out forwards; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>

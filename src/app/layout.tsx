@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" }
 };
 
-export const viewport: Viewport = { themeColor: "#14161A" };
+export const viewport: Viewport = { themeColor: "#060D1E" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

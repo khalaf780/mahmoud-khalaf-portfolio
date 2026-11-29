@@ -100,9 +100,16 @@ with sync_playwright() as p:
         expect(page.locator(".overlay")).to_have_count(0)
     check("projects: filter, screenshot gallery", t_projects)
 
-    def t_demo_soon():
-        expect(page.get_by_text("Demo deploying soon").first).to_be_visible()
-    check("demo button degrades gracefully without GITHUB_USERNAME", t_demo_soon)
+    def t_live_demos():
+        expect(page.get_by_text("Demo deploying soon")).to_have_count(0)
+        assert page.get_by_role("button", name="Try the live demo").count() >= 9
+        page.get_by_role("button", name="Try the live demo").first.click()
+        frame = page.frame_locator(".overlay iframe")
+        expect(frame.locator("body")).to_be_visible()
+        page.wait_for_timeout(800)
+        page.screenshot(path=os.path.join(SHOTS, "06b-live-demo.png"))
+        page.get_by_role("button", name="Close").click()
+    check("live demos open and render inside the portfolio", t_live_demos)
 
     def t_contact():
         page.locator("#contact").scroll_into_view_if_needed()
@@ -148,7 +155,7 @@ with sync_playwright() as p:
         r = page.request.get(BASE)
         h = r.headers
         assert h.get("x-content-type-options") == "nosniff"
-        assert h.get("x-frame-options") == "DENY"
+        assert h.get("x-frame-options") == "SAMEORIGIN"
     check("security headers present", t_headers)
 
     def t_console():
@@ -172,5 +179,6 @@ with sync_playwright() as p:
 failed = [r for r in results if not r[1]]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 sys.exit(1 if failed else 0)
+
 
 

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطبيب - نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }</style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <nav class="bg-emerald-700 shadow-md sticky top-0 z-50 text-white">
+        <div class="max-w-[90rem] mx-auto px-2 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center shrink-0">
+                    <svg class="w-7 h-7 text-emerald-200 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    <span class="font-bold text-lg tracking-tight hidden sm:block">بوابة <span class="text-emerald-200">الطبيب</span></span>
+                </div>
+                
+                <div class="hidden xl:flex flex-wrap justify-center items-center gap-1 text-[13px] font-bold">
+                    <a href="DoctorDashboard.html" class="bg-emerald-900 shadow-inner px-2 py-1.5 rounded text-white">الرئيسية</a>
+                    <a href="PatientHistory.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">التاريخ المرضي</a>
+                    <a href="E_Prescription.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">إصدار روشتة</a>
+                    <a href="DigitalReferral.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">نظام الإحالة</a>
+                    <a href="ClinicalNotes.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">الملاحظات (SOAP)</a>
+                    <a href="OrderTests.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">طلب فحوصات</a>
+                    <a href="ResultsInbox.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition relative">
+                        صندوق النتائج
+                        <span class="absolute -top-1 -left-2 flex h-4 w-4">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-4 w-4 bg-rose-500 text-[10px] items-center justify-center">2</span>
+                        </span>
+                    </a>
+                    <a href="RefillRequests.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">تجديد الأدوية</a>
+                </div>
+                
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../index.html" class="hidden xl:block text-xs bg-rose-500 hover:bg-rose-600 px-3 py-1.5 rounded font-bold transition shadow-sm">خروج</a>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="xl:hidden text-white hover:text-emerald-200 focus:outline-none p-1">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-emerald-800 border-t border-emerald-600 shadow-xl max-h-[75vh] overflow-y-auto">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="DoctorDashboard.html" class="bg-emerald-900 block px-4 py-3 rounded-lg text-base font-bold shadow-inner">الرئيسية</a>
+                <a href="PatientHistory.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">التاريخ المرضي</a>
+                <a href="E_Prescription.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">إصدار روشتة</a>
+                <a href="DigitalReferral.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">نظام الإحالة</a>
+                <a href="ClinicalNotes.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">الملاحظات الطبية</a>
+                <a href="OrderTests.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">طلب فحوصات</a>
+                <a href="ResultsInbox.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">صندوق النتائج (2 جديد)</a>
+                <a href="RefillRequests.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">تجديد الأدوية المزمنة</a>
+                <hr class="border-emerald-600 my-2">
+                <a href="../index.html" class="bg-rose-500 hover:bg-rose-600 block text-center px-4 py-3 rounded-lg text-base font-bold transition">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-800">مرحباً، <span id="doctor-name">د. يوسف حسن</span></h1>
+            <p class="text-slate-500 mt-2">نظرة عامة على مواعيد العيادة وحالات اليوم.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-emerald-500">
+                <p class="text-slate-500 text-sm font-bold mb-1">مرضى اليوم</p>
+                <p class="text-3xl font-extrabold text-slate-800">12</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-blue-500">
+                <p class="text-slate-500 text-sm font-bold mb-1">في الانتظار</p>
+                <p class="text-3xl font-extrabold text-slate-800">4</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-teal-500">
+                <p class="text-slate-500 text-sm font-bold mb-1">روشتات مصدرة</p>
+                <p class="text-3xl font-extrabold text-slate-800">8</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
+                <h2 class="text-xl font-bold text-slate-800">قائمة انتظار المرضى (اليوم)</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right">
+                    <thead class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200">
+                        <tr>
+                            <th class="px-4 py-3 font-semibold">الموعد</th>
+                            <th class="px-4 py-3 font-semibold">اسم المريض</th>
+                            <th class="px-4 py-3 font-semibold">الرقم القومي</th>
+                            <th class="px-4 py-3 font-semibold">الحالة</th>
+                            <th class="px-4 py-3 font-semibold text-center">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queue-list" class="divide-y divide-slate-100">
+                        <!-- سيتم حقن المرضى هنا -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/DoctorDashboard.js"></script>
+</body>
+</html>

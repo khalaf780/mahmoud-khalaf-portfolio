@@ -1,17 +1,17 @@
 ﻿export type Project = {
-  repo: string; // GitHub repository name (also the GitHub Pages path)
+  repo: string;
   title: string;
   track: "ai" | "mobile" | "web";
   status: string;
   text: string;
   bullets: string[];
   stack: string[];
-  shots?: string[]; // files in /public/shots
-  demo?: "pages"; // hosted on GitHub Pages at https://<user>.github.io/<repo>/
+  shots?: string[];
+  demoPath?: string; // bundled interactive live demo served from /demos/<repo>/index.html
   featured?: boolean;
 };
 
-// Order = priority (best first). Keep in sync with scripts in GitHub-Staging.
+// Order = priority (flagship first).
 export const PROJECTS: Project[] = [
   {
     repo: "nabd-masr-health-platform", title: "Nabd Masr: national digital healthcare platform", track: "web", featured: true,
@@ -24,7 +24,8 @@ export const PROJECTS: Project[] = [
       "Hospital portal and a Ministry monitoring dashboard"
     ],
     stack: ["HTML", "Tailwind", "Chart.js", "JavaScript"],
-    shots: ["nabd-patient.jpg", "nabd-doctor.jpg", "nabd-hospital.jpg", "nabd-pharmacy.jpg"], demo: "pages"
+    shots: ["nabd-patient.jpg", "nabd-doctor.jpg", "nabd-hospital.jpg", "nabd-pharmacy.jpg"],
+    demoPath: "/demos/nabd-masr-health-platform/login.html"
   },
   {
     repo: "scamshield-ai", title: "ScamShield AI: scam and phishing detector", track: "ai", featured: true,
@@ -37,7 +38,8 @@ export const PROJECTS: Project[] = [
       "Serverless AI endpoint with input validation and rate limiting"
     ],
     stack: ["React", "TypeScript", "Vite", "Tesseract.js", "Gemini", "Serverless"],
-    shots: ["scamshield-1.jpg", "scamshield-2.jpg"], demo: "pages"
+    shots: ["scamshield-1.jpg", "scamshield-2.jpg"],
+    demoPath: "/demos/scamshield-ai/index.html"
   },
   {
     repo: "plant-disease-robustness-audit", title: "Plant-disease robustness audit (PyTorch research)", track: "ai", featured: true,
@@ -50,7 +52,8 @@ export const PROJECTS: Project[] = [
       "Flask studio and an auto-built paper with 300-DPI figures"
     ],
     stack: ["Python", "PyTorch", "OpenCV", "scikit-learn", "Flask"],
-    shots: ["plant-gradcam.jpg", "plant-leakage.jpg", "plant-heatmap.jpg"]
+    shots: ["plant-gradcam.jpg", "plant-leakage.jpg", "plant-heatmap.jpg"],
+    demoPath: "/demos/plant-disease-robustness-audit/index.html"
   },
   {
     repo: "sallahly-home-services", title: "Sallahly: on-demand home-services platform", track: "web",
@@ -63,7 +66,8 @@ export const PROJECTS: Project[] = [
       "Admin dashboard with live map and category manager"
     ],
     stack: ["HTML", "Tailwind", "JavaScript", "Firebase", "Leaflet", "Chart.js"],
-    shots: ["sallahly-1.jpg", "sallahly-2.jpg"], demo: "pages"
+    shots: ["sallahly-1.jpg", "sallahly-2.jpg"],
+    demoPath: "/demos/sallahly-home-services/index.html"
   },
   {
     repo: "hitu-university-app", title: "University portal app (Flutter)", track: "mobile",
@@ -75,7 +79,8 @@ export const PROJECTS: Project[] = [
       "Grades, quizzes, tasks and announcements for doctors",
       "AI assistant behind a configurable proxy"
     ],
-    stack: ["Flutter", "Dart", "Riverpod", "Dio", "REST"], demo: "pages"
+    stack: ["Flutter", "Dart", "Riverpod", "Dio", "REST"],
+    demoPath: "/demos/hitu-university-app/index.html"
   },
   {
     repo: "mithaq-matchmaking", title: "Mithaq: matchmaking platform (Flutter + Node.js)", track: "mobile",
@@ -87,7 +92,8 @@ export const PROJECTS: Project[] = [
       "Real-time chat over WebSockets",
       "Moderation, admin panel and premium paywall"
     ],
-    stack: ["Flutter", "Node.js", "TypeScript", "PostgreSQL", "Prisma", "Socket.io"]
+    stack: ["Flutter", "Node.js", "TypeScript", "PostgreSQL", "Prisma", "Socket.io"],
+    demoPath: "/demos/mithaq-matchmaking/index.html"
   },
   {
     repo: "manwa3at-marketplace", title: "Manwa3at: multi-vendor marketplace", track: "web",
@@ -100,14 +106,16 @@ export const PROJECTS: Project[] = [
       "Dark and light themes with full RTL support"
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind", "shadcn/ui"],
-    shots: ["manwa3at-1.jpg", "manwa3at-2.jpg"], demo: "pages"
+    shots: ["manwa3at-1.jpg", "manwa3at-2.jpg"],
+    demoPath: "/demos/manwa3at-marketplace/index.html"
   },
   {
     repo: "neuroscan-pro", title: "NeuroScan PRO: brain MRI tumor segmentation", track: "ai",
     status: "Working app",
     text: "A Streamlit app that trains and runs an Attention U-Net on the LGG brain-MRI dataset and exports a PDF report. For research and education only.",
     bullets: ["Attention U-Net in PyTorch", "Train and inference workflow", "PDF report export"],
-    stack: ["Python", "PyTorch", "Streamlit", "OpenCV"]
+    stack: ["Python", "PyTorch", "Streamlit", "OpenCV"],
+    demoPath: "/demos/neuroscan-pro/index.html"
   },
   {
     repo: "ml-notebooks", title: "Machine-learning mini-projects", track: "ai",
@@ -125,7 +133,8 @@ export const PROJECTS: Project[] = [
     status: "Prototype",
     text: "A launcher with four casual games built with the Flame engine.",
     bullets: ["Tic-Tac-Toe, Snake, Ball and Maze", "Game launcher grid"],
-    stack: ["Flutter", "Flame"], shots: ["games.jpg"], demo: "pages"
+    stack: ["Flutter", "Flame"], shots: ["games.jpg"],
+    demoPath: "/demos/flutter-games-hub/index.html"
   },
   {
     repo: "supermarket-management-java", title: "Supermarket management (Java Swing + MySQL)", track: "web",
@@ -149,4 +158,3 @@ export const PROJECT_FILTERS = [
   { id: "mobile", label: "Mobile" },
   { id: "web", label: "Web" }
 ] as const;
-

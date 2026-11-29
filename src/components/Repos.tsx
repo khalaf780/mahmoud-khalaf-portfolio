@@ -27,7 +27,7 @@ export function Repos({ stats, user }: Props) {
   const [shot, setShot] = useState(0);
 
   const list = useMemo(() => PROJECTS.filter((p) => filter === "all" || p.track === filter), [filter]);
-  const demo = (p: Project) => (user && p.demo === "pages" ? `https://${user.toLowerCase()}.github.io/${p.repo}/` : null);
+  const demo = (p: Project) => p.demoPath ?? null;
   const source = (p: Project) => (user ? `https://github.com/${user}/${p.repo}` : null);
 
   return (
@@ -70,10 +70,11 @@ export function Repos({ stats, user }: Props) {
                   </p>
                 )}
                 <div className="repo-actions">
-                  {d ? (
+                  {d && (
                     <button type="button" className="btn primary" onClick={() => setOverlay({ kind: "demo", p, url: d })}><T k="code.demo" /></button>
-                  ) : p.demo ? (
-                    <span className="btn disabled" aria-disabled="true"><T k="code.demo.soon" /></span>
+                  )}
+                  {p.shots?.length ? (
+                    <button type="button" className="btn ghost" onClick={() => { setShot(0); setOverlay({ kind: "shots", p }); }}><T k="code.shots" /> ({p.shots.length})</button>
                   ) : null}
                   {src ? <a className="btn" href={src} target="_blank" rel="noopener noreferrer"><T k="code.source" /></a> : null}
                 </div>
@@ -88,11 +89,11 @@ export function Repos({ stats, user }: Props) {
           <div className="overlay-box">
             <div className="overlay-bar">
               <strong>{overlay.p.title}</strong>
-              {overlay.kind === "demo" && <a href={overlay.url} target="_blank" rel="noopener noreferrer">Open in a new tab</a>}
+              {overlay.kind === "demo" && <a href={overlay.url} target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a>}
               <button type="button" onClick={() => setOverlay(null)} aria-label="Close">Close</button>
             </div>
             {overlay.kind === "demo" ? (
-              <iframe src={overlay.url} title={`${overlay.p.title} live demo`} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" loading="lazy" />
+              <iframe src={overlay.url} title={`${overlay.p.title} live demo`} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" loading="lazy" />
             ) : (
               <div className="shots">
                 <img src={`/shots/${overlay.p.shots![shot]}`} alt={`${overlay.p.title} screenshot ${shot + 1}`} />

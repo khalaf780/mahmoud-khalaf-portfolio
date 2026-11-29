@@ -16,10 +16,18 @@ export function TopBar() {
   return (
     <header className={`topbar${solid ? " solid" : ""}`}>
       <a className="logo" href="#top" aria-label="Mahmoud Khalaf, home">
-        <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true">
-          <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#14161A" stroke="#FFC31F" strokeWidth="5" />
-          <path d="M25 69V32H33.5L46 50.5L58.5 32H66.5V69H58.5V45.5L46 63.5L33.5 45.5V69H25Z" fill="#ECE9E1" />
-          <path d="M62 50L77 32H85L69.5 50.5L85.5 69H76.5L62 50Z" fill="#FFC31F" />
+        <svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
+          <defs>
+            <linearGradient id="mkSky" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#8B5CF6" />
+            </linearGradient>
+          </defs>
+          <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#0B162F" stroke="url(#mkSky)" strokeWidth="4.5" />
+          <polygon points="50,12 84,31 84,69 50,88 16,69 16,31" fill="none" stroke="#D4A373" strokeWidth="1.4" opacity="0.75" />
+          <path d="M25 69V32H33.5L46 50.5L58.5 32H66.5V69H58.5V45.5L46 63.5L33.5 45.5V69H25Z" fill="#F1F5F9" />
+          <path d="M62 50L77 32H85L69.5 50.5L85.5 69H76.5L62 50Z" fill="url(#mkSky)" />
+          <circle cx="50" cy="21" r="3" fill="#D4A373" />
         </svg>
         <span>Mahmoud Khalaf</span>
       </a>

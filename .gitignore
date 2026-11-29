@@ -14,3 +14,5 @@ e2e/screenshots
 __pycache__
 
 .agents
+
+public/demos/_canvaskit

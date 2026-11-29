@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة التابعين - نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }</style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <nav class="bg-blue-700 shadow-md sticky top-0 z-50 text-white">
+        <div class="max-w-[90rem] mx-auto px-2 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center shrink-0">
+                    <svg class="w-7 h-7 text-blue-200 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span class="font-bold text-lg tracking-tight hidden sm:block">بوابة <span class="text-blue-200">المريض</span></span>
+                </div>
+                <div class="hidden xl:flex flex-wrap justify-center items-center gap-1 text-[13px] font-bold">
+                    <a href="PatientDashboard.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">الرئيسية</a>
+                    <a href="insurance.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">التأمين الصحي</a>
+                    <a href="MedicalRecord.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">السجل الطبي</a>
+                    <a href="LabResults.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">التحاليل والأشعة</a>
+                    <a href="MyPrescriptions.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">الروشتات</a>
+                    <a href="BookAppointment.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">حجز موعد</a>
+                    <a href="AdvancedSearch.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">البحث الطبي</a>
+                    <a href="FamilyDependents.html" class="bg-blue-900 shadow-inner px-2 py-1.5 rounded text-white">التابعين</a>
+                    <a href="VaccinationRecord.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">التطعيمات</a>
+                    <a href="VitalsTracker.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">القياسات الحيوية</a>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../index.html" class="hidden xl:block text-xs bg-rose-500 hover:bg-rose-600 px-3 py-1.5 rounded font-bold transition shadow-sm">خروج</a>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="xl:hidden text-white hover:text-blue-200 focus:outline-none p-1">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden xl:hidden bg-blue-800 border-t border-blue-600 shadow-xl max-h-[75vh] overflow-y-auto">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="PatientDashboard.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">الرئيسية</a>
+                <a href="insurance.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">التأمين الصحي</a>
+                <a href="MedicalRecord.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">السجل الطبي</a>
+                <a href="LabResults.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">التحاليل والأشعة</a>
+                <a href="MyPrescriptions.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">الروشتات</a>
+                <a href="BookAppointment.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">حجز موعد</a>
+                <a href="AdvancedSearch.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">البحث الطبى</a>
+                <a href="FamilyDependents.html" class="bg-blue-900 block px-4 py-3 rounded-lg text-base font-bold shadow-inner">إدارة التابعين</a>
+                <a href="VaccinationRecord.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">سجل التطعيمات</a>
+                <a href="VitalsTracker.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">القياسات الحيوية</a>
+                <hr class="border-blue-600 my-2">
+                <a href="../index.html" class="bg-rose-500 hover:bg-rose-600 block text-center px-4 py-3 rounded-lg text-base font-bold transition">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full">
+        <div class="flex justify-between items-center mb-8 border-b border-slate-200 pb-4">
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-800">أفراد الأسرة والتابعين</h1>
+                <p class="text-slate-500 mt-2">أضف أفراد أسرتك لتتمكن من حجز المواعيد ومتابعة ملفاتهم الطبية.</p>
+            </div>
+            <button onclick="document.getElementById('add-dependent-modal').classList.remove('hidden')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-xl shadow-md transition flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                إضافة تابع
+            </button>
+        </div>
+        <div id="dependents-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Modal -->
+        <div id="add-dependent-modal" class="fixed inset-0 bg-slate-900 bg-opacity-50 hidden items-center justify-center z-50 p-4">
+            <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">إضافة فرد جديد</h2>
+                    <button onclick="document.getElementById('add-dependent-modal').classList.add('hidden')" class="text-slate-400 hover:text-rose-500 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form id="addDependentForm">
+                    <div class="mb-4">
+                        <label class="block text-slate-700 text-sm font-bold mb-2">الرقم القومي</label>
+                        <input type="text" id="dep-nid" maxlength="14" required class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 font-mono" placeholder="14 رقم">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-slate-700 text-sm font-bold mb-2">القرابة</label>
+                        <select id="dep-relation" required class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 bg-white">
+                            <option value="">-- اختر القرابة --</option>
+                            <option value="ابن / ابنة">ابن / ابنة</option>
+                            <option value="زوج / زوجة">زوج / زوجة</option>
+                            <option value="أب / أم">أب / أم</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition shadow-md">تحقق وإضافة</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/index.js"></script>
+    <script src="js/FamilyDependents.js"></script>
+</body>
+</html>

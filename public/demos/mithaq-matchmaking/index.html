@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mithaq — Interactive Matchmaking & Socket.io Demo</title>
+<style>
+  :root{--bg:#060d1e;--panel:#0b162f;--panel2:#112143;--edge:#1e3460;--ink:#f1f5f9;--muted:#98aecf;--sky:#38bdf8;--bronze:#d4a373;--purple:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding:18px}
+  .app{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:340px 1fr;gap:18px}
+  @media(max-width:820px){.app{grid-template-columns:1fr}}
+  .phone,.pane{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start}
+  h2{font-size:1.05rem;color:var(--bronze)}
+  .prof{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:14px;display:grid;gap:8px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:.74rem;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--sky)}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--edge);padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer;font-weight:600}
+  button.pri{background:linear-gradient(135deg,var(--sky),#8b5cf6);border-color:transparent;color:#fff}
+  .chat{height:250px;overflow:auto;background:#050b19;border:1px solid var(--edge);border-radius:8px;padding:12px;display:grid;gap:8px;align-content:start}
+  .msg{padding:8px 12px;border-radius:8px;max-width:82%;font-size:.88rem}
+  .msg.me{background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(139,92,246,.3));border:1px solid rgba(56,189,248,.4);justify-self:end}
+  .msg.them{background:var(--panel2);border:1px solid var(--edge);justify-self:start}
+  .row{display:flex;gap:8px}
+  input{flex:1;background:#050b19;border:1px solid var(--edge);color:var(--ink);padding:9px 12px;border-radius:8px}
+  .log{font-family:monospace;font-size:.76rem;background:#040814;border:1px solid var(--edge);border-radius:8px;padding:10px;color:#c4b5fd;max-height:150px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="phone">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Mithaq Mobile Feed (Mock)</h2>
+      <button id="langBtn" style="padding:4px 10px;font-size:.78rem">عربي / EN</button>
+    </div>
+    <div class="prof" id="card"></div>
+    <div class="btns">
+      <button id="passBtn">Pass</button>
+      <button class="pri" id="likeBtn">Send Interest ♥</button>
+    </div>
+    <div style="font-size:.8rem;color:var(--muted)">Simulates the Flutter Riverpod recommendation feed + Express 5 / Prisma API routes.</div>
+  </div>
+
+  <div class="pane">
+    <h2>Real-Time Socket.io Chat &amp; REST Event Trace</h2>
+    <div class="chat" id="chat">
+      <div class="msg them">Welcome to the Mithaq sandbox! Match with a profile on the left or send a message to test the Socket.io event flow.</div>
+    </div>
+    <form class="row" id="chatForm">
+      <input id="msgIn" placeholder="Write a respectful message…" required />
+      <button class="pri" type="submit">Send</button>
+    </form>
+    <h2 style="margin-top:4px">Simulated Backend Trace (Express 5 + Prisma + Socket.io)</h2>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+<script>
+const profiles = [
+  { name:"Nourhan, 25", city:"Cairo", edu:"Pharmacist · B.Pharm", compatibility:"94%", tags:["Family-oriented","Practicing","Reading","Cairo"] },
+  { name:"Mariam, 24", city:"Alexandria", edu:"Software Engineer · B.Sc.", compatibility:"91%", tags:["Tech","Calm lifestyle","Travel","Bilingual"] },
+  { name:"Salma, 26", city:"Giza", edu:"Pediatrician · M.B.B.Ch.", compatibility:"89%", tags:["Volunteering","Kindness","Cooking"] }
+];
+let idx = 0, ar = false;
+const logEl = document.getElementById("log"), chat = document.getElementById("chat");
+function trace(m){ const d=document.createElement("div"); d.textContent=`[${new Date().toLocaleTimeString()}] ${m}`; logEl.prepend(d); }
+function show(){
+  const p = profiles[idx % profiles.length];
+  document.getElementById("card").innerHTML = `<div style="display:flex;justify-content:space-between"><b>${p.name}</b><span style="color:var(--bronze)">${p.compatibility} match</span></div><div style="color:var(--muted);font-size:.86rem">${p.edu} · ${p.city}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>`;
+  trace(`GET /api/recommendations -> 200 OK (${p.name})`);
+}
+document.getElementById("passBtn").onclick = ()=>{ trace(`POST /api/interactions { type: "PASS" } -> 200 OK`); idx++; show(); };
+document.getElementById("likeBtn").onclick = ()=>{
+  const p = profiles[idx % profiles.length];
+  trace(`POST /api/interactions { type: "LIKE" } -> 201 MATCH_CREATED`);
+  trace(`SOCKET emit("join_room", { matchId: "m_${100+idx}" })`);
+  const m=document.createElement("div"); m.className="msg them"; m.textContent=`Matched with ${p.name}! Say hello.`; chat.appendChild(m); chat.scrollTop=chat.scrollHeight;
+  idx++; show();
+};
+document.getElementById("chatForm").onsubmit = (e)=>{
+  e.preventDefault();
+  const inp = document.getElementById("msgIn");
+  const txt = inp.value.trim(); if(!txt) return;
+  const m=document.createElement("div"); m.className="msg me"; m.textContent=txt; chat.appendChild(m);
+  trace(`SOCKET emit("send_message") -> Prisma.message.create()`);
+  inp.value="";
+  setTimeout(()=>{
+    const r=document.createElement("div"); r.className="msg them";
+    r.textContent = ar ? "أهلاً وسهلاً! تشرفنا بمعرفتك، شكراً على رسالتك المحترمة." : "Assalamu Alaikum! Thank you for reaching out — nice to meet you.";
+    chat.appendChild(r); chat.scrollTop=chat.scrollHeight;
+    trace(`SOCKET on("new_message") -> delivered (24ms)`);
+  }, 450);
+};
+document.getElementById("langBtn").onclick = ()=>{ ar=!ar; document.body.dir = ar?"rtl":"ltr"; trace(`LOCALE switched to ${ar?"ar":"en"}`); };
+show();
+</script>
+</body>
+</html>

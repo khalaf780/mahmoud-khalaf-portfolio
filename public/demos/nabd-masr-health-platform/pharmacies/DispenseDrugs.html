@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صرف الروشتة - نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }</style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <nav class="bg-teal-700 shadow-md sticky top-0 z-50 text-white">
+        <div class="max-w-[90rem] mx-auto px-2 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center shrink-0">
+                    <svg class="w-7 h-7 text-teal-200 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    <span class="font-bold text-lg tracking-tight hidden sm:block">بوابة <span class="text-teal-200">الصيدلية</span></span>
+                </div>
+                
+                <div class="hidden xl:flex flex-wrap justify-center items-center gap-1 text-[13px] font-bold">
+                    <a href="PharmacyDashboard.html" class="hover:bg-teal-600 px-3 py-1.5 rounded text-teal-100 hover:text-white transition">الرئيسية</a>
+                    <a href="DispenseDrugs.html" class="bg-teal-900 shadow-inner px-3 py-1.5 rounded text-white">صرف روشتة</a>
+                    <a href="ChronicCareRefill.html" class="hover:bg-teal-600 px-3 py-1.5 rounded text-teal-100 hover:text-white transition">الأدوية المزمنة</a>
+                    <a href="InventorySync.html" class="hover:bg-teal-600 px-3 py-1.5 rounded text-teal-100 hover:text-white transition">مزامنة المخزون</a>
+                </div>
+                
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../index.html" class="hidden xl:block text-xs bg-rose-500 hover:bg-rose-600 px-3 py-1.5 rounded font-bold transition shadow-sm">خروج</a>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="xl:hidden text-white hover:text-teal-200 focus:outline-none p-1">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-teal-800 border-t border-teal-600 shadow-xl max-h-[75vh] overflow-y-auto">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="PharmacyDashboard.html" class="hover:bg-teal-700 block px-4 py-3 rounded-lg text-base font-medium transition">الرئيسية</a>
+                <a href="DispenseDrugs.html" class="bg-teal-900 block px-4 py-3 rounded-lg text-base font-bold shadow-inner">صرف روشتة</a>
+                <a href="ChronicCareRefill.html" class="hover:bg-teal-700 block px-4 py-3 rounded-lg text-base font-medium transition">الأدوية المزمنة</a>
+                <a href="InventorySync.html" class="hover:bg-teal-700 block px-4 py-3 rounded-lg text-base font-medium transition">مزامنة المخزون</a>
+                <hr class="border-teal-600 my-2">
+                <a href="../index.html" class="bg-rose-500 hover:bg-rose-600 block text-center px-4 py-3 rounded-lg text-base font-bold transition">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full">
+        <h1 class="text-3xl font-extrabold text-slate-800 mb-6">صرف الأدوية والتحقق الآمن (Smart Dispense)</h1>
+
+        <!-- شريط البحث عن الروشتة -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+            <label class="block text-slate-700 text-sm font-bold mb-3">الاستعلام برقم المريض أو كود الروشتة</label>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <input type="text" id="search-input" class="flex-grow border border-slate-300 rounded-xl px-4 py-3 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition font-mono text-lg" placeholder="مثال للتجربة: 29001010100011">
+                <button id="search-btn" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-8 rounded-xl shadow-md transition whitespace-nowrap">
+                    استعلام السيرفر
+                </button>
+            </div>
+        </div>
+
+        <!-- تفاصيل الروشتة -->
+        <div id="prescription-details" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-800 p-6 text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-xl font-bold mb-1">روشتة صادرة من: <span id="rx-doctor" class="text-teal-300"></span></h2>
+                    <p class="text-sm text-slate-300">مريض: <span id="rx-patient" class="font-bold text-white"></span></p>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm text-slate-300 mb-1">تاريخ الإصدار</p>
+                    <p id="rx-date" class="font-bold"></p>
+                </div>
+            </div>
+            
+            <div class="p-6 sm:p-8">
+                <!-- منطقة تحذيرات التفاعلات الدوائية (DDI) -->
+                <div id="ddi-warnings" class="mb-6 space-y-2 empty:hidden"></div>
+
+                <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">الأدوية المطلوبة واقتراح البدائل</h3>
+                <ul id="rx-meds" class="space-y-4 mb-8">
+                    <!-- سيتم حقن الأدوية هنا -->
+                </ul>
+
+                <button id="dispense-btn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-xl shadow-md transition text-lg flex justify-center items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    تأكيد صرف الأدوية
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/index.js"></script>
+    <script src="js/DispenseDrugs.js"></script>
+</body>
+</html>
