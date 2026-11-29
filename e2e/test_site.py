@@ -104,9 +104,9 @@ with sync_playwright() as p:
         expect(page.get_by_text("Demo deploying soon")).to_have_count(0)
         assert page.get_by_role("button", name="Try the live demo").count() >= 9
         page.get_by_role("button", name="Try the live demo").first.click()
+        page.wait_for_timeout(900)
         frame = page.frame_locator(".overlay iframe")
         expect(frame.locator("body")).to_be_visible()
-        page.wait_for_timeout(800)
         page.screenshot(path=os.path.join(SHOTS, "06b-live-demo.png"))
         page.get_by_role("button", name="Close").click()
     check("live demos open and render inside the portfolio", t_live_demos)
@@ -179,6 +179,7 @@ with sync_playwright() as p:
 failed = [r for r in results if not r[1]]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 sys.exit(1 if failed else 0)
+
 
 
 
