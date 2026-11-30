@@ -1,102 +1,110 @@
-// All visible copy lives here in two voices.
-//   formal = recruiter-safe English
-//   masry  = Egyptian Arabic microcopy (jokes stay out of the Awqaf / confidential sections on purpose)
+// All visible copy lives here in two voices:
+//   formal = executive international English for global recruiters & agencies
+//   masry  = charismatic, punchy Egyptian Arabic (keeping institutional notices dignified)
 export type Mode = "formal" | "masry";
 
 type Pair = { formal: string; masry: string };
 
 export const COPY = {
-  "nav.work": { formal: "Work", masry: "الشغل" },
-  "nav.code": { formal: "Code", masry: "الكود" },
+  "nav.work": { formal: "Video & Edit", masry: "الفيديو والمونتاج" },
+  "nav.code": { formal: "Systems & AI", masry: "المشاريع" },
   "nav.journey": { formal: "Experience", masry: "الخبرة" },
-  "nav.skills": { formal: "Skills", masry: "المهارات" },
-  "nav.contact": { formal: "Hire me", masry: "وظّفني" },
-  "mode.label": { formal: "Voice", masry: "الصوت" },
-  "mode.formal": { formal: "Formal", masry: "رسمي" },
+  "nav.skills": { formal: "Skills & Stack", masry: "المهارات والأتوميشن" },
+  "nav.contact": { formal: "Hire me", masry: "يلا نشتغل" },
+  "mode.label": { formal: "Voice", masry: "الأسلوب" },
+  "mode.formal": { formal: "Formal", masry: "Formal" },
   "mode.masry": { formal: "Masry", masry: "مصري" },
 
   "hero.title": {
-    formal: "I make AI video, and I write the software that makes it repeatable.",
-    masry: "بعمل فيديوهات بالـAI، وبكتب الكود اللي يخلّيها تتكرر من غير وجع دماغ."
+    formal: "AI Filmmaking, Commercial Editing & Full-Stack AI Systems — Under One Roof.",
+    masry: "إخراج بالـ AI، مونتاج يوقف السكرول، وأنظمة وأتوميشن يمشّوا الشغل لوحدهم."
   },
   "hero.sub": {
     formal:
-      "Mahmoud Ahmed Khalaf. AI and generative-video engineer, machine-learning engineer and full-stack developer in Cairo. Currently building a 1,000-films-a-month pipeline at the Ministry of Awqaf AI Center.",
+      "Mahmoud Ahmed Khalaf — AI & Generative Video Engineer, Commercial Video Editor, ML Engineer and Full-Stack Developer in Cairo. Operating inside a 1,000-films/month production pipeline while shipping real software, PyTorch models and end-to-end automation.",
     masry:
-      "محمود أحمد خلف. مهندس ذكاء اصطناعي وفيديو من القاهرة. شغال دلوقتي على خط إنتاج ألف فيلم في الشهر. أيوه ألف. لأ، مش غلطة مطبعية."
+      "أنا محمود خلف — مهندس ذكاء اصطناعي، مخرج ومونتير إعلانات AI، ومطور Full-Stack من القاهرة. من أول الفكرة وتثبيت الشخصيات والمونتاج على بريمير وكاب كات، لحد السيستم والأتوميشن اللي يمسكلك الصفحات ويرد ع العملاء بالثانية."
   },
-  "hero.cta.reel": { formal: "Watch the reel", masry: "شغّل الشريط يا باشا" },
-  "hero.cta.code": { formal: "Read the code", masry: "ورّيني الكود" },
-  "hero.cta.hire": { formal: "Hire me", masry: "وظّفني قبل ما حد يلحق" },
-  "hero.caption.1": { formal: "AI footage. AI voice. Real deadlines.", masry: "فيديو AI. صوت AI. والمعاد حقيقي جدًا." },
-  "hero.caption.2": { formal: "Hooks land in the first second.", masry: "الهوك لازم يجيب حقه في أول ثانية." },
-  "hero.caption.3": { formal: "Then I write the tests.", masry: "وبعدين أكتب التيستات… كأني مش بحب المفاجآت." },
+  "hero.cta.reel": { formal: "Watch the showreel ▶", masry: "فرّجني الشغل التقيل ▶" },
+  "hero.cta.code": { formal: "Explore live systems", masry: "خش ع المشاريع اللايف" },
+  "hero.cta.hire": { formal: "Let's work together", masry: "يلا نبدأ شغل 🚀" },
+  "hero.caption.1": {
+    formal: "AI direction · Premiere Pro & CapCut Pro edit · Crisp sound.",
+    masry: "إخراج AI + مونتاج بريمير وكاب كات متقفل بالملي."
+  },
+  "hero.caption.2": {
+    formal: "Scroll-stopping hooks in second one. Conversion by the end.",
+    masry: "أول ثانية تخطف العين.. وآخر ثانية تقفل البيعة."
+  },
+  "hero.caption.3": {
+    formal: "Backed by PyTorch, Full-Stack code & smart automation.",
+    masry: "وكود وأتوميشن يشيلوا عنك وجع الدماغ كله."
+  },
 
-  "work.title": { formal: "Selected work", masry: "الشغل من غير واسطة" },
+  "work.title": { formal: "Selected Video & Editing Work", masry: "شغل الفيديو والمونتاج (دوس واتفرج)" },
   "work.sub": {
-    formal: "Press play. Commercial ads, a US-market UGC ad set, and institutional films.",
-    masry: "دوس بلاي. إعلانات، وإعلان أمريكاني، وأفلام مؤسسية. من غير مقدمات."
+    formal: "Commercial studio spots, a US-market 9:16 multi-hook UGC campaign, photorealistic drama and 2D/3D animation — directed, generated and edited end to end.",
+    masry: "إعلانات تجارية، حملة UGC للسوق الأمريكي بمقاس الموبايل 9:16، دراما واقعية وأنيميشن — كله إخراج وتوليد ومونتاج وتلوين وهندسة صوتية من الألف للياء."
   },
-  "work.conf.title": { formal: "Confidential films", masry: "أفلام سرية" },
+  "work.conf.title": { formal: "Confidential institutional preview", masry: "تنبيه رسمي — عرض خاص للمشاهدة فقط" },
   "work.conf.body": {
     formal:
-      "Films marked Confidential were produced at the Ministry of Awqaf AI Center. They are shown for viewing only. I am not authorized to publish them. Please do not download, record, re-upload or share them.",
+      "Films marked Confidential were produced at the Ministry of Awqaf AI Center. They are shown here strictly for portfolio review. I am not authorized to publish them — please do not download, record, re-upload or redistribute.",
     masry:
-      "الأفلام اللي عليها علامة سرّي اتعملت في مركز الذكاء الاصطناعي بوزارة الأوقاف، ومتاحة للمشاهدة بس. أنا مش مصرّح لي بنشرها، فياريت من غير تحميل أو تسجيل أو إعادة رفع. ده شغل رسمي مش ميم."
+      "الأعمال المعلّمة بـ Confidential تم إنتاجها داخل مركز الذكاء الاصطناعي بوزارة الأوقاف، وهي معروضة هنا للمشاهدة وتقييم الأعمال فقط. غير مصرّح بنشرها أو تحميلها أو إعادة رفعها بأي شكل."
   },
-  "work.empty": { formal: "Pick a clip from the bin.", masry: "اختار كليب من اللي على الشمال." },
+  "work.empty": { formal: "Pick a clip from the bin.", masry: "اختار فيديو من القايمة اللي جنبها." },
 
-  "code.title": { formal: "Engineering", masry: "الكود" },
+  "code.title": { formal: "Production Software & AI Systems", masry: "الأنظمة والمشاريع التقيلة (تصفية النهائي)" },
   "code.sub": {
-    formal: "Real repositories with live demos you can click through. Stats come straight from GitHub.",
-    masry: "ريبوهات حقيقية ودِيمو تدوس عليه وتجرّب. والأرقام جاية من جيت هاب على طول."
+    formal: "Curated flagship builds only — healthcare platforms, AI security tools, PyTorch research and full-stack apps. Every single card runs an interactive live demo.",
+    masry: "شلنا أي مشاريع تدريب صغيرة وسبنالك التقيل بس — كل مشروع تحت إيدك بزرار يشغّلك الديمو لايف جوه الموقع فوراً."
   },
-  "code.demo": { formal: "Try the live demo", masry: "جرّب الدِيمو" },
-  "code.source": { formal: "View source", masry: "افتح الكود" },
-  "code.demo.soon": { formal: "Demo deploying soon", masry: "الدِيمو لسه بيتجهز" },
-  "code.shots": { formal: "Screenshots", masry: "صور" },
+  "code.demo": { formal: "Launch live demo", masry: "شغّل الديمو لايف ⚡" },
+  "code.source": { formal: "GitHub repo", masry: "الكود ع جيت هاب" },
+  "code.shots": { formal: "Screenshots", masry: "لقطات من جوه" },
 
-  "journey.title": { formal: "Experience", masry: "الخبرة (من غير تكبير)" },
-  "skills.title": { formal: "Skills and credentials", masry: "المهارات والشهادات" },
+  "journey.title": { formal: "Experience & National Impact", masry: "الخبرة والمحطات التقيلة ع الأرض" },
+  "skills.title": { formal: "Editing, AI, Code & Automation Stack", masry: "العدة والعتاد — مونتاج، AI، برمجة، وأتوميشن" },
 
-  "contact.title": { formal: "Let's build something", masry: "كلمني. الرد أسرع من الدليفري." },
+  "contact.title": { formal: "Let's build or ship your next campaign", masry: "عندك بروجيكت تقيل؟ ارمي السلام وهنخلّصه" },
   "contact.sub": {
-    formal: "Tell me what you are building. I work with Barcelona and Gulf time zones.",
-    masry: "قولي بتبني إيه. بشتغل بتوقيت برشلونة والخليج من غير ما أنام على الكيبورد."
+    formal: "Available for remote & part-time AI video editing, creative direction, ML engineering and automation — aligned with Europe (CET) and Gulf hours.",
+    masry: "جاهز لشغل الريموت والبارت تايم: مونتاج وإعلانات AI، برمجة أنظمة، أو أتوميشن يمسكلك السوشيال ويرد ع العملاء — شغال بتوقيت أوروبا والخليج والرد فوري."
   },
-  "contact.name": { formal: "Your name", masry: "اسمك" },
+  "contact.name": { formal: "Your name", masry: "اسمك الكريم" },
   "contact.email": { formal: "Your email", masry: "إيميلك" },
-  "contact.topic": { formal: "What do you need?", masry: "محتاج إيه؟" },
-  "contact.message": { formal: "Message", masry: "الرسالة" },
-  "contact.send": { formal: "Send message", masry: "ابعت" },
-  "contact.sending": { formal: "Sending…", masry: "جاري الإرسال…" },
-  "contact.ok": { formal: "Message received. I will reply soon.", masry: "وصلت يا هندسة! هرد قبل ما الشاي يبرد." },
-  "contact.fail": { formal: "Could not send. Email me directly instead:", masry: "حصلت مشكلة في الإرسال. ابعتلي إيميل على طول:" },
-  "contact.limit": { formal: "Too many messages from this device. Try again in an hour.", masry: "مرسلتش كتير؟ استنى ساعة وجرّب تاني." },
+  "contact.topic": { formal: "What are we building?", masry: "محتاج نشتغل على إيه؟" },
+  "contact.message": { formal: "Project details", masry: "احكيلي التفاصيل باختصار" },
+  "contact.send": { formal: "Send message", masry: "ابعت الرسالة 🚀" },
+  "contact.sending": { formal: "Sending…", masry: "ثانية بتطير…" },
+  "contact.ok": { formal: "Message received — I will get back to you shortly.", masry: "وصلت يا كبير! هرد عليك قبل ما كوباية الشاي تبرد." },
+  "contact.fail": { formal: "Could not send right now. Reach me directly at:", masry: "السيرفر بياخد نفسه، ابعتلي ع الإيميل ده علطول:" },
+  "contact.limit": { formal: "Rate limit reached from this device. Try again in an hour.", masry: "بعتّ كتير ورا بعض يا نجم! استنى شوية وجرب تاني." },
 
-  "guest.title": { formal: "Guestbook", masry: "سجل الزوار" },
+  "guest.title": { formal: "Guestbook", masry: "كلمة حلوة في سجل الزوار" },
   "guest.sub": {
-    formal: "Say hi. Entries appear after I approve them.",
-    masry: "اكتب كلمة. بتظهر بعد ما أراجعها، عشان مفيش حد يكتب إعلانات."
+    formal: "Drop a quick note. Entries go live right after moderation.",
+    masry: "سيب بصمتك بكلمة لطيفة — بتظهر أول ما أوافق عليها عشان نمنع السبام."
   },
-  "guest.name": { formal: "Name", masry: "الاسم" },
-  "guest.message": { formal: "Your message (280 characters)", masry: "كلمتك (280 حرف)" },
-  "guest.send": { formal: "Sign the guestbook", masry: "وقّع" },
-  "guest.ok": { formal: "Thanks! Waiting for approval.", masry: "شكرًا! بانتظار الموافقة." },
-  "guest.empty": { formal: "Be the first to sign.", masry: "كن أول واحد يوقّع." },
+  "guest.name": { formal: "Name", masry: "اسمك" },
+  "guest.message": { formal: "Your note (up to 280 chars)", masry: "كلمتك (لحد 280 حرف)" },
+  "guest.send": { formal: "Sign guestbook", masry: "امضي هنا ✍️" },
+  "guest.ok": { formal: "Thanks! Queued for approval.", masry: "تسلم إيدك! هتظهر أول ما أراجعها." },
+  "guest.empty": { formal: "Be the first to leave a note.", masry: "لسه محدش مضى.. قص الشريط أنت!" },
 
   "footer.line": {
-    formal: "Built in Cairo with tea and too many open tabs.",
-    masry: "اتعمل في القاهرة بالشاي بلبن ومعاه 40 تاب مفتوحين."
+    formal: "Engineered & edited in Cairo · Mahmoud Ahmed Khalaf.",
+    masry: "متقفل كود ومونتاج في القاهرة بكوباية شاي تقيلة · محمود أحمد خلف."
   },
-  "footer.top": { formal: "Back to top", masry: "فوق" },
+  "footer.top": { formal: "Back to top ↑", masry: "اطلع فوق ↑" },
 
-  "nf.title": { formal: "Page not found", masry: "الصفحة دي راحت مشوار ومرجعتش" },
-  "nf.body": { formal: "The link is wrong or the page moved.", masry: "اللينك غلط أو الصفحة اتنقلت. ارجع للرئيسية يا ريس." },
-  "nf.back": { formal: "Back to the homepage", masry: "الرئيسية" },
+  "nf.title": { formal: "Page not found", masry: "الصفحة دي خدت إجازة ومرجعتش" },
+  "nf.body": { formal: "That URL doesn't exist or moved.", masry: "اللينك ده مش موجود يا هندسة، ارجع للصفحة الرئيسية." },
+  "nf.back": { formal: "Back home", masry: "ارجع الرئيسية" },
 
-  "toast.konami": { formal: "Koshary mode unlocked. Nothing changed. You are still great.", masry: "وضع الكشري اتفعّل. مفيش حاجة اتغيرت. بس أنت جامد." },
-  "loading": { formal: "Loading…", masry: "ثانية، بنسخّن الكارت…" }
+  "toast.konami": { formal: "Studio turbo mode unlocked. Respect for testing keyboard shortcuts.", masry: "فتحت الشفرة السرية يا صايع! مفيش حاجة اتغيرت بس انت برنس." },
+  "loading": { formal: "Loading…", masry: "بنحضّر الشغل…" }
 } satisfies Record<string, Pair>;
 
 export type CopyKey = keyof typeof COPY;

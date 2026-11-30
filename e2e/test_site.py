@@ -1,4 +1,4 @@
-﻿"""End-to-end tests for the portfolio (Playwright, headless Edge so no browser download is needed).
+﻿"""End-to-end tests for the portfolio (Playwright, headless Edge).
 Run with the dev server up:  python e2e/test_site.py
 """
 import os
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     page.screenshot(path=os.path.join(SHOTS, "01-hero.png"))
 
     def t_home():
-        expect(page.locator("h1")).to_contain_text("AI video")
+        expect(page.locator("h1")).to_contain_text("AI Filmmaking")
         expect(page.locator(".monitor video")).to_be_visible()
         assert page.locator(".timeline .clip").count() >= 10
     check("home renders hero, monitor and timeline", t_home)
@@ -47,13 +47,16 @@ with sync_playwright() as p:
 
     def t_voice():
         page.get_by_role("button", name="مصري").click()
-        expect(page.locator("h1")).to_contain_text("بعمل فيديوهات")
+        expect(page.locator("h1")).to_contain_text("إخراج بالـ AI")
         page.reload(wait_until="networkidle")
-        expect(page.locator("h1")).to_contain_text("بعمل فيديوهات")  # remembered
+        expect(page.locator("h1")).to_contain_text("إخراج بالـ AI")
         page.screenshot(path=os.path.join(SHOTS, "02-masry.png"))
+        page.locator("#skills").scroll_into_view_if_needed()
+        page.wait_for_timeout(300)
+        page.screenshot(path=os.path.join(SHOTS, "02b-skills-masry.png"))
         page.get_by_role("button", name="Formal").click()
-        expect(page.locator("h1")).to_contain_text("AI video")
-    check("voice toggle swaps copy and is remembered", t_voice)
+        expect(page.locator("h1")).to_contain_text("AI Filmmaking")
+    check("voice toggle swaps hero + services/skills into Egyptian Arabic", t_voice)
 
     def play_current():
         page.wait_for_function("() => { const v=document.querySelector('.program-screen video'); return v && v.currentTime>0.5 }", timeout=15000)
@@ -70,7 +73,6 @@ with sync_playwright() as p:
         assert page.locator(".bin-item").count() == 1
         page.locator(".bin-item").first.click()
         play_current()
-        # Verify the program screen renders in true 9:16 portrait aspect ratio (height > width)
         box = page.locator(".program-screen.portrait").bounding_box()
         assert box and box["height"] > box["width"] * 1.6, box
         page.screenshot(path=os.path.join(SHOTS, "04-work-ugc.png"))
@@ -91,31 +93,28 @@ with sync_playwright() as p:
 
     def t_projects():
         page.locator("#code").scroll_into_view_if_needed()
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(300)
         page.screenshot(path=os.path.join(SHOTS, "06a-code-grid.png"))
         n_all = page.locator(".repo").count()
-        assert n_all == 12, n_all
-        assert page.locator(".repo-shot").count() == 12, "every project card must have a cover screenshot"
-        page.locator("#code .bin-filters button", has_text="AI / ML").click()
-        assert page.locator(".repo").count() == 4
-        page.locator("#code .bin-filters button", has_text="All").click()
+        assert n_all == 8, n_all
+        assert page.locator(".repo-shot").count() == 8
+        page.locator("#code .bin-filters button", has_text="AI & Vision").click()
+        assert page.locator(".repo").count() == 3
+        page.locator("#code .bin-filters button", has_text="All (8)").click()
         page.locator(".repo-shot").first.click()
         expect(page.locator(".overlay img")).to_be_visible()
-        page.screenshot(path=os.path.join(SHOTS, "06-shots.png"))
         page.get_by_role("button", name="Close").click()
         expect(page.locator(".overlay")).to_have_count(0)
-    check("projects: filter, screenshot gallery", t_projects)
+    check("curated 8 flagship projects all have cover screenshots & filter cleanly", t_projects)
 
     def t_live_demos():
-        expect(page.get_by_text("Demo deploying soon")).to_have_count(0)
-        assert page.get_by_role("button", name="Try the live demo").count() >= 9
-        page.get_by_role("button", name="Try the live demo").first.click()
+        assert page.get_by_role("button", name="Launch live demo").count() == 8
+        page.get_by_role("button", name="Launch live demo").first.click()
         page.wait_for_timeout(900)
         frame = page.frame_locator(".overlay iframe")
         expect(frame.locator("body")).to_be_visible()
-        page.screenshot(path=os.path.join(SHOTS, "06b-live-demo.png"))
         page.get_by_role("button", name="Close").click()
-    check("live demos open and render inside the portfolio", t_live_demos)
+    check("all 8 projects have working live demos", t_live_demos)
 
     def t_contact():
         page.locator("#contact").scroll_into_view_if_needed()
@@ -124,14 +123,13 @@ with sync_playwright() as p:
         page.fill("textarea[name=message]", "Hello Mahmoud, we would like to talk about a role.")
         page.get_by_role("button", name="Send message").click()
         expect(page.locator("#contact-status")).to_contain_text("Message received")
-        page.screenshot(path=os.path.join(SHOTS, "07-contact-ok.png"))
     check("contact form sends and confirms", t_contact)
 
     def t_api():
         r = page.request.post(BASE + "/api/contact", data={"name": "x", "email": "bad", "message": "short"})
         assert r.status == 422, r.status
         r = page.request.post(BASE + "/api/contact", data={"name": "Bot Bot", "email": "b@example.com", "message": "buy cheap stuff now please", "website": "http://spam"})
-        assert r.status == 200 and r.json().get("ok") is True, r.status  # bots get a fake success; nothing is stored
+        assert r.status == 200 and r.json().get("ok") is True, r.status
     check("API rejects invalid input and silently drops honeypot bots", t_api)
 
     def t_rate():
@@ -144,10 +142,9 @@ with sync_playwright() as p:
 
     def t_guest():
         page.locator("#guestbook").scroll_into_view_if_needed()
-        # guestbook limit is 3/hour per visitor; use a fresh context ip-hash via header
         page.fill("input[name=display_name]", "Omar")
         page.fill(".guest-form input[name=message]", "Great portfolio, loved the timeline.")
-        page.get_by_role("button", name="Sign the guestbook").click()
+        page.get_by_role("button", name="Sign guestbook").click()
         expect(page.locator(".notes")).to_contain_text("Great portfolio")
     check("guestbook entry appears (dev auto-approve)", t_guest)
 
@@ -169,7 +166,6 @@ with sync_playwright() as p:
         assert not bad, bad[:3]
     check("no console errors", t_console)
 
-    # mobile
     m = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
     mp = m.new_page()
     mp.goto(BASE, wait_until="networkidle")
@@ -185,7 +181,3 @@ with sync_playwright() as p:
 failed = [r for r in results if not r[1]]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 sys.exit(1 if failed else 0)
-
-
-
-

@@ -1,5 +1,7 @@
+"use client";
+
 import { CREDENTIALS, EXPERIENCE, SERVICES, SKILL_GROUPS } from "@/data/profile";
-import { T } from "./ModeProvider";
+import { T, useMode } from "./ModeProvider";
 
 export function Journey() {
   return (
@@ -10,7 +12,7 @@ export function Journey() {
       <ol className="journey">
         {EXPERIENCE.map((x) => (
           <li key={x.role + x.org}>
-            <p className="when">{x.when}, {x.place}</p>
+            <p className="when">{x.when} · {x.place}</p>
             <h3>{x.role}</h3>
             <p className="org">{x.org}</p>
             <ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -22,25 +24,27 @@ export function Journey() {
 }
 
 export function Skills() {
+  const { mode } = useMode();
+  const isAr = mode === "masry";
   return (
     <section className="section" id="skills" aria-labelledby="skills-h">
       <header className="sec-head">
         <h2 id="skills-h"><T k="skills.title" /></h2>
       </header>
 
-      <div className="services">
+      <div className="services" dir={isAr ? "rtl" : "ltr"}>
         {SERVICES.map((s) => (
-          <article key={s.title}>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
+          <article key={s.title.formal} className={isAr ? "ar" : undefined}>
+            <h3>{s.title[mode]}</h3>
+            <p>{s.text[mode]}</p>
           </article>
         ))}
       </div>
 
       <div className="skill-groups">
         {SKILL_GROUPS.map((g) => (
-          <div key={g.group}>
-            <h3>{g.group}</h3>
+          <div key={g.group.formal}>
+            <h3 dir={isAr ? "rtl" : "ltr"} className={isAr ? "ar" : undefined}>{g.group[mode]}</h3>
             <ul className="tags">{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
           </div>
         ))}

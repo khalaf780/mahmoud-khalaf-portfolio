@@ -6,9 +6,9 @@ import { T } from "./ModeProvider";
 const CAPTIONS = ["hero.caption.1", "hero.caption.2", "hero.caption.3"] as const;
 
 const TRACKS = [
-  { id: "V1", label: "Video", kind: "video", href: "#work", clips: [["Commercial ads", 30], ["AI UGC · USA", 22], ["Films", 26], ["Animation", 22]] },
-  { id: "C1", label: "Code", kind: "code", href: "#code", clips: [["Nabd Masr", 24], ["ScamShield", 18], ["Sallahly", 18], ["Mithaq", 20], ["Marketplace", 20]] },
-  { id: "M1", label: "ML", kind: "ml", href: "#code", clips: [["Plant-disease audit", 46], ["NeuroScan", 28], ["Notebooks", 26]] }
+  { id: "V1", label: "Video & Edit", kind: "video", href: "#work", clips: [["Premiere & CapCut Ads", 28], ["9:16 UGC · USA", 24], ["AI Drama", 26], ["3D / 2D", 22]] },
+  { id: "C1", label: "Systems & Auto", kind: "code", href: "#code", clips: [["Nabd Masr", 26], ["Sallahly", 22], ["Mithaq", 24], ["Automation & Bots", 28]] },
+  { id: "M1", label: "AI & Vision", kind: "ml", href: "#code", clips: [["ScamShield AI", 34], ["PlantVillage PyTorch", 38], ["NeuroScan MRI", 28]] }
 ] as const;
 
 function tc(sec: number) {

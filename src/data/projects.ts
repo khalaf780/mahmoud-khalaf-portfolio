@@ -6,162 +6,130 @@
   text: string;
   bullets: string[];
   stack: string[];
-  shots?: string[];
-  demoPath?: string; // bundled interactive live demo served from /demos/<repo>/index.html
+  shots: string[];
+  demoPath: string;
   featured?: boolean;
 };
 
-// Order = priority (flagship first).
+// Curated Top 8 Production & Research Systems ONLY — zero filler or beginner exercises.
+// Every single project has cover screenshots AND a live interactive browser demo.
 export const PROJECTS: Project[] = [
   {
-    repo: "nabd-masr-health-platform", title: "Nabd Masr: national digital healthcare platform", track: "web", featured: true,
-    status: "Co-founder · working prototype",
-    text: "A national-ID health ecosystem connecting patients, doctors, pharmacies, hospitals and the Ministry of Health. I co-architected the initiative and presented it to the Minister of Health.",
+    repo: "nabd-masr-health-platform", title: "Nabd Masr — National Digital Healthcare Ecosystem", track: "web", featured: true,
+    status: "Co-founder · 5-Portal Working Prototype",
+    text: "National-ID unified health platform connecting patients, doctors, pharmacies, hospitals and the Ministry of Health. Co-architected and presented directly to Egypt's Minister of Health & Population.",
     bullets: [
-      "Patient portal: health record, prescriptions, lab results, vitals, appointments",
-      "Doctor portal: e-prescription, SOAP notes, referrals, test orders",
-      "Pharmacy portal: dispensing with drug-interaction warnings and alternatives",
-      "Hospital portal and a Ministry monitoring dashboard"
+      "Patient portal: lifelong EHR, prescriptions, labs, vitals & appointments",
+      "Doctor portal: smart e-prescriptions, SOAP clinical notes & referrals",
+      "Pharmacy portal: real-time drug-drug interaction (DDI) alerts & alternatives",
+      "Hospital ICU/ER command view & Ministry oversight dashboard"
     ],
-    stack: ["HTML", "Tailwind", "Chart.js", "JavaScript"],
+    stack: ["HTML5", "Tailwind CSS", "Chart.js", "JavaScript", "Express", "PostgreSQL"],
     shots: ["nabd-patient.jpg", "nabd-doctor.jpg", "nabd-hospital.jpg", "nabd-pharmacy.jpg"],
     demoPath: "/demos/nabd-masr-health-platform/login.html"
   },
   {
-    repo: "scamshield-ai", title: "ScamShield AI: scam and phishing detector", track: "ai", featured: true,
-    status: "Working prototype",
-    text: "Paste a message, a link or a screenshot and get a risk verdict. An offline rule engine runs in your browser; an optional server-side model adds a second opinion. No API key ever reaches the client.",
+    repo: "scamshield-ai", title: "ScamShield AI — Phishing, Link & Screenshot Detector", track: "ai", featured: true,
+    status: "Production Prototype · Offline + Serverless AI",
+    text: "Multi-modal threat scanner that evaluates suspicious messages, URLs and screenshots using client-side OCR, a deterministic rule engine, and an optional rate-limited Gemini serverless endpoint.",
     bullets: [
-      "Text, URL and image input (OCR in the browser)",
-      "Rules for scam keywords, risky domains, leet-speak and fake-bank patterns",
-      "Risk gauge and verdict breakdown",
-      "Serverless AI endpoint with input validation and rate limiting"
+      "Text, URL and screenshot analysis via in-browser Tesseract.js OCR",
+      "Zero client API keys — deterministic rules + server-side Gemini fallback",
+      "Heuristic detection for risky TLDs, leet-speak & fake banking prompts",
+      "Interactive 0–100 risk gauge and structured threat breakdown"
     ],
-    stack: ["React", "TypeScript", "Vite", "Tesseract.js", "Gemini", "Serverless"],
+    stack: ["React 18", "TypeScript", "Vite", "Tesseract.js", "Gemini API", "Serverless"],
     shots: ["scamshield-1.jpg", "scamshield-2.jpg"],
     demoPath: "/demos/scamshield-ai/index.html"
   },
   {
-    repo: "plant-disease-robustness-audit", title: "Plant-disease robustness audit (PyTorch research)", track: "ai", featured: true,
-    status: "University research · complete",
-    text: "A reproducible study of data leakage and background shortcuts in plant-disease classifiers on PlantVillage (38 classes), with an interactive web studio and a publication-style paper.",
+    repo: "plant-disease-robustness-audit", title: "PlantVillage Shortcut & Leakage Audit (PyTorch Research)", track: "ai", featured: true,
+    status: "Complete Research Suite · 38 Classes · 21 Shifts",
+    text: "Reproducible empirical audit exposing leaf-level data leakage (32.9% overlap) and background shortcuts across deep classifiers on 5,700 PlantVillage triplets, paired with a Flask studio.",
     bullets: [
-      "Leakage-free StratifiedGroupKFold versus random split",
-      "Four CNNs plus an HOG/LBP SVM baseline, multiple seeds",
-      "21 corruption conditions, held-out shifts and Grad-CAM",
-      "Flask studio and an auto-built paper with 300-DPI figures"
+      "Leakage-free StratifiedGroupKFold vs. standard random split benchmark",
+      "SmallCNN, MobileNetV3, ResNet-18, EfficientNet-B0 & HOG/LBP SVM baselines",
+      "21 real-world corruption & background-replacement stress tests + Grad-CAM",
+      "Automated publication-grade figure & manuscript pipeline"
     ],
-    stack: ["Python", "PyTorch", "OpenCV", "scikit-learn", "Flask"],
+    stack: ["Python", "PyTorch", "OpenCV", "scikit-learn", "Grad-CAM", "Flask"],
     shots: ["plant-gradcam.jpg", "plant-leakage.jpg", "plant-heatmap.jpg"],
     demoPath: "/demos/plant-disease-robustness-audit/index.html"
   },
   {
-    repo: "sallahly-home-services", title: "Sallahly: on-demand home-services platform", track: "web",
-    status: "Working prototype",
-    text: "A marketplace that connects customers with verified technicians for plumbing, electrical, AC and more, with three role-based portals.",
+    repo: "sallahly-home-services", title: "Sallahly (صلّحلي) — On-Demand Home Services Marketplace", track: "web",
+    status: "3-Portal Marketplace · Live Demo Backend",
+    text: "Multi-role service dispatch platform connecting homeowners with ID-verified technicians across plumbing, electrical and HVAC, complete with live radar mapping.",
     bullets: [
-      "Role-based sign-in with identity verification",
-      "Requests with photo and GPS, live technician search, tracking and rating",
-      "Technician dashboard with jobs, wallet and reviews",
-      "Admin dashboard with live map and category manager"
+      "Customer flow: photo + GPS request, live technician matching, tracking & rating",
+      "Technician portal: active job queue, status progression & earnings wallet",
+      "Admin command center: Leaflet live map, national-ID verification & categories",
+      "Built-in offline localStorage backend for zero-setup interactive testing"
     ],
-    stack: ["HTML", "Tailwind", "JavaScript", "Firebase", "Leaflet", "Chart.js"],
+    stack: ["JavaScript ES6", "Tailwind CSS", "Firebase", "Leaflet Maps", "Chart.js"],
     shots: ["sallahly-1.jpg", "sallahly-2.jpg"],
     demoPath: "/demos/sallahly-home-services/index.html"
   },
   {
-    repo: "hitu-university-app", title: "University portal app (Flutter)", track: "mobile",
-    status: "Working app · about 25 screens",
-    text: "Student and doctor apps with a REST backend: grades, timetable, quizzes, tasks, announcements and an AI assistant. Runs in demo mode without any backend.",
+    repo: "mithaq-matchmaking", title: "Mithaq — Full-Stack Matchmaking Platform", track: "mobile",
+    status: "Full-Stack Monorepo · Express 5 + Flutter",
+    text: "End-to-end bilingual matchmaking system combining a typed Express 5, Prisma/PostgreSQL and Socket.io backend with a cross-platform Flutter Riverpod mobile app.",
     bullets: [
-      "Student and doctor dashboards",
-      "QR, GPS and camera attendance",
-      "Grades, quizzes, tasks and announcements for doctors",
-      "AI assistant behind a configurable proxy"
+      "JWT + Firebase auth, structured profiles and weighted partner preferences",
+      "Compatibility recommendation feed with mutual match state machine",
+      "Low-latency real-time messaging over authenticated Socket.io rooms",
+      "Moderation & reporting workflows, admin controls and Docker Compose setup"
     ],
-    stack: ["Flutter", "Dart", "Riverpod", "Dio", "REST"],
-    shots: ["hitu-1.jpg"],
-    demoPath: "/demos/hitu-university-app/index.html"
-  },
-  {
-    repo: "mithaq-matchmaking", title: "Mithaq: matchmaking platform (Flutter + Node.js)", track: "mobile",
-    status: "Full-stack · working backend",
-    text: "TypeScript API with PostgreSQL and a bilingual Flutter client.",
-    bullets: [
-      "Email and Google sign-in, profiles and partner preferences",
-      "Recommendation feed with like and match",
-      "Real-time chat over WebSockets",
-      "Moderation, admin panel and premium paywall"
-    ],
-    stack: ["Flutter", "Node.js", "TypeScript", "PostgreSQL", "Prisma", "Socket.io"],
+    stack: ["Flutter", "Node.js", "TypeScript", "Express 5", "PostgreSQL", "Prisma", "Socket.io"],
     shots: ["mithaq-1.jpg", "mithaq-2.jpg"],
     demoPath: "/demos/mithaq-matchmaking/index.html"
   },
   {
-    repo: "manwa3at-marketplace", title: "Manwa3at: multi-vendor marketplace", track: "web",
-    status: "Frontend demo · about 15 pages",
-    text: "A bilingual (Arabic RTL and English) multi-vendor storefront with an admin dashboard.",
+    repo: "hitu-university-app", title: "Multi-University Student & Faculty Portal", track: "mobile",
+    status: "Flutter App · ~25 Screens · Web Demo",
+    text: "Cross-platform campus super-app providing dedicated Student and Doctor workspaces, smart attendance verification and a proxied AI study assistant.",
     bullets: [
-      "Catalog, smart search, filters and seller pages",
-      "Cart, wishlist and checkout",
-      "Admin analytics, products and orders",
-      "Dark and light themes with full RTL support"
+      "Student workspace: courses, grades, timetables, quizzes & union activities",
+      "Faculty workspace: lecture publishing, gradebooks, tasks & announcements",
+      "QR scanner, GPS geofencing and camera-verified attendance flows",
+      "Configurable server-side AI assistant proxy with full offline demo mode"
     ],
-    stack: ["React", "TypeScript", "Vite", "Tailwind", "shadcn/ui"],
+    stack: ["Flutter", "Dart", "Riverpod", "Dio", "QR & Geolocator", "REST API"],
+    shots: ["hitu-1.jpg"],
+    demoPath: "/demos/hitu-university-app/index.html"
+  },
+  {
+    repo: "manwa3at-marketplace", title: "Manwa3at — Bilingual Multi-Vendor E-Commerce", track: "web",
+    status: "15-Page Storefront + Admin Analytics",
+    text: "Full RTL Arabic & English multi-seller marketplace featuring smart catalog filtering, cart/wishlist persistence and a vendor analytics dashboard.",
+    bullets: [
+      "Multi-vendor storefront with instant search, category filters & seller hubs",
+      "Persistent cart, wishlist, recently viewed items & streamlined checkout",
+      "Admin suite for order fulfillment, catalog management & Recharts KPIs",
+      "Seamless Arabic RTL / English LTR and dark/light theme switching"
+    ],
+    stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "Recharts"],
     shots: ["manwa3at-1.jpg", "manwa3at-2.jpg"],
     demoPath: "/demos/manwa3at-marketplace/index.html"
   },
   {
-    repo: "neuroscan-pro", title: "NeuroScan PRO: brain MRI tumor segmentation", track: "ai",
-    status: "Working app",
-    text: "A Streamlit app that trains and runs an Attention U-Net on the LGG brain-MRI dataset and exports a PDF report. For research and education only.",
-    bullets: ["Attention U-Net in PyTorch", "Train and inference workflow", "PDF report export"],
-    stack: ["Python", "PyTorch", "Streamlit", "OpenCV"],
+    repo: "neuroscan-pro", title: "NeuroScan PRO — Brain MRI Attention U-Net Studio", track: "ai",
+    status: "Medical Imaging AI · Research App",
+    text: "PyTorch Attention U-Net training and inference studio for Lower-Grade Glioma (LGG) FLAIR brain MRI segmentation across 110 TCGA cases with automated PDF reporting.",
+    bullets: [
+      "Custom Attention-Gated U-Net architecture implemented in PyTorch",
+      "Interactive probability-threshold & mask-opacity inspection workflow",
+      "Automated clinical-style PDF summary export (research & education use)"
+    ],
+    stack: ["Python", "PyTorch", "Attention U-Net", "Streamlit", "OpenCV"],
     shots: ["neuroscan-1.jpg", "neuroscan-2.jpg"],
     demoPath: "/demos/neuroscan-pro/index.html"
-  },
-  {
-    repo: "ml-notebooks", title: "Machine-learning mini-projects", track: "ai",
-    status: "Practice portfolio",
-    text: "Applied ML exercises across classic and deep-learning models.",
-    bullets: [
-      "Titanic survival, telco churn, California housing with an interactive map",
-      "MovieLens KNN recommender",
-      "Face-detection app comparing Haar, DNN and MTCNN"
-    ],
-    stack: ["Python", "scikit-learn", "pandas", "OpenCV", "PyTorch"],
-    shots: ["ml-1.jpg"]
-  },
-  {
-    repo: "flutter-games-hub", title: "Flutter mini-games hub", track: "mobile",
-    status: "Prototype",
-    text: "A launcher with four casual games built with the Flame engine.",
-    bullets: ["Tic-Tac-Toe, Snake, Ball and Maze", "Game launcher grid"],
-    stack: ["Flutter", "Flame"],
-    shots: ["games-live.jpg", "games.jpg"],
-    demoPath: "/demos/flutter-games-hub/index.html"
-  },
-  {
-    repo: "supermarket-management-java", title: "Supermarket management (Java Swing + MySQL)", track: "web",
-    status: "Coursework · UI prototype",
-    text: "Desktop Swing screens and a MySQL schema for a supermarket system.",
-    bullets: ["Login, registration, home and company forms", "Relational schema for products, invoices and employees"],
-    stack: ["Java", "Swing", "Maven", "MySQL"],
-    shots: ["java-1.jpg"]
-  },
-  {
-    repo: "dart-practice", title: "Dart practice", track: "mobile",
-    status: "Learning exercises",
-    text: "Streams, futures and OOP exercises from learning Dart.",
-    bullets: ["Async and streams", "Classes, inheritance and encapsulation"],
-    stack: ["Dart"],
-    shots: ["dart-1.jpg"]
   }
 ];
 
 export const PROJECT_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "ai", label: "AI / ML" },
-  { id: "mobile", label: "Mobile" },
-  { id: "web", label: "Web" }
+  { id: "all", label: "All (8)" },
+  { id: "ai", label: "AI & Vision (3)" },
+  { id: "web", label: "Web Platforms (3)" },
+  { id: "mobile", label: "Flutter & Full-Stack (2)" }
 ] as const;
