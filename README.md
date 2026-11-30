@@ -1,8 +1,8 @@
-# Mahmoud Khalaf — Portfolio (`Next.js 15` + `Supabase` + `GitHub ISR`)
+﻿# Mahmoud Khalaf — Portfolio (`Next.js 15` + `Supabase` + `GitHub ISR`)
 
 Personal engineering & AI video production portfolio built with **Next.js 15 (App Router, Server Components)**, **TypeScript**, **Supabase Postgres (Row-Level Security + DB-enforced rate limiting)**, **Supabase Storage**, and **server-cached GitHub REST metadata**.
 
-- **Live site:** `DEMO_URL_PLACEHOLDER`
+- **Live site:** `https://github.com/khalaf780/mahmoud-khalaf-portfolio`
 - **Architecture notes:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 
 ## Highlights
@@ -59,3 +59,4 @@ python e2e/test_site.py   # 16 Playwright end-to-end checks against localhost:31
 ## License
 
 MIT © 2026 [Mahmoud Ahmed Khalaf](https://www.linkedin.com/in/mahmoudakhalaf)
+
