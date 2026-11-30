@@ -52,7 +52,7 @@ export function Hero() {
 
       <div className="monitor" aria-label="Showreel">
         <div className="screen">
-          <video ref={video} src={asset("/hero-loop.mp4")} poster={asset("/posters/poster-automotive.jpg")} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <video ref={video} src={asset("/hero-loop.mp4")} poster={asset("/posters/poster-automotive.jpg")} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
           <div className="burned"><T k={CAPTIONS[cap]} /></div>
           <span className="tc" aria-hidden="true">{tc(time)}</span>
         </div>

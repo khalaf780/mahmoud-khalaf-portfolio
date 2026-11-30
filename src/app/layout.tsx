@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Sans, IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google";
 import { ModeProvider } from "@/components/ModeProvider";
+import { asset } from "@/lib/media";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
-const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap", preload: false });
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap", preload: false });
 
 const site =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -25,9 +26,9 @@ export const metadata: Metadata = {
     title: "Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer",
     description: "AI commercial ads, 9:16 US UGC reels, workflow automation, ML research and live production apps.",
     type: "website",
-    images: ["/posters/poster-automotive.jpg"]
+    images: [asset("/posters/poster-automotive.jpg")]
   },
-  icons: { icon: "/favicon.svg" }
+  icons: { icon: asset("/favicon.svg") }
 };
 
 export const viewport: Viewport = { themeColor: "#060D1E" };
