@@ -3,10 +3,13 @@
 import { useEffect, useState } from "react";
 import { TOPICS } from "@/lib/validate";
 import { CONTACT } from "@/data/profile";
+import { asset } from "@/lib/media";
 import { T, useT } from "./ModeProvider";
 
 type Status = "idle" | "sending" | "ok" | "limit" | "fail";
 type Entry = { id?: number | string; created_at: string; display_name: string; message: string };
+
+const IS_STATIC_HOST = process.env.NEXT_PUBLIC_STATIC_HOST === "1" && !process.env.NEXT_PUBLIC_SUPABASE_URL;
 
 export function Contact() {
   const t = useT();
@@ -16,6 +19,7 @@ export function Contact() {
   const [topic, setTopic] = useState<string>(TOPICS[0]);
 
   useEffect(() => {
+    if (IS_STATIC_HOST) return;
     fetch("/api/guestbook").then((r) => r.json()).then((d) => setEntries(d.entries ?? [])).catch(() => {});
   }, []);
 
@@ -41,7 +45,15 @@ export function Contact() {
     };
     const subject = encodeURIComponent(`[Portfolio] ${payload.topic} — ${payload.name}`);
     const body = encodeURIComponent(`From: ${payload.name} (${payload.email})\nTopic: ${payload.topic}\n\n${payload.message}`);
-    setFallbackMailto(`mailto:${CONTACT.email}?subject=${subject}&body=${body}`);
+    const mailtoUrl = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+    setFallbackMailto(mailtoUrl);
+    if (IS_STATIC_HOST) {
+      if (payload.website) { setStatus("ok"); form.reset(); return; }
+      window.location.href = mailtoUrl;
+      setStatus("ok");
+      form.reset();
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -117,10 +129,11 @@ export function Contact() {
             <li><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.phone}</a></li>
             <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/mahmoudakhalaf</a></li>
           </ul>
-          <a className="btn" href="/Mahmoud_Ahmed_Khalaf_CV.pdf" download>Download CV (PDF)</a>
+          <a className="btn" href={asset("/Mahmoud_Ahmed_Khalaf_CV.pdf")} download>Download CV (PDF)</a>
         </div>
       </div>
 
+      {!IS_STATIC_HOST && (
       <div className="guest" id="guestbook">
         <header className="sec-head small">
           <h3><T k="guest.title" /></h3>
@@ -147,6 +160,7 @@ export function Contact() {
           </ul>
         )}
       </div>
+      )}
     </section>
   );
 }

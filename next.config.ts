@@ -29,31 +29,42 @@ const baseHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }
 ];
 
-const nextConfig: NextConfig = {
-  reactStrictMode: true,
-  poweredByHeader: false,
-  async rewrites() {
-    return [
-      { source: "/demos/:repo", destination: "/demos/:repo/index.html" },
-      { source: "/demos/:repo/", destination: "/demos/:repo/index.html" }
-    ];
-  },
-  async headers() {
-    return [
-      {
-        source: "/((?!demos/).*)",
-        headers: [...baseHeaders, { key: "Content-Security-Policy", value: appCsp }]
+const isStaticExport = process.env.STATIC_EXPORT === "1";
+const staticBasePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
+
+const nextConfig: NextConfig = isStaticExport
+  ? {
+      output: "export",
+      basePath: staticBasePath,
+      reactStrictMode: true,
+      poweredByHeader: false,
+      images: { unoptimized: true }
+    }
+  : {
+      reactStrictMode: true,
+      poweredByHeader: false,
+      async rewrites() {
+        return [
+          { source: "/demos/:repo", destination: "/demos/:repo/index.html" },
+          { source: "/demos/:repo/", destination: "/demos/:repo/index.html" }
+        ];
       },
-      {
-        source: "/demos/:path*",
-        headers: [...baseHeaders, { key: "Content-Security-Policy", value: demoCsp }]
-      },
-      {
-        source: "/api/:path*",
-        headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }]
+      async headers() {
+        return [
+          {
+            source: "/((?!demos/).*)",
+            headers: [...baseHeaders, { key: "Content-Security-Policy", value: appCsp }]
+          },
+          {
+            source: "/demos/:path*",
+            headers: [...baseHeaders, { key: "Content-Security-Policy", value: demoCsp }]
+          },
+          {
+            source: "/api/:path*",
+            headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }]
+          }
+        ];
       }
-    ];
-  }
-};
+    };
 
 export default nextConfig;

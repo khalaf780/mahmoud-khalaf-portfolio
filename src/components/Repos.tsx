@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { PROJECTS, PROJECT_FILTERS, type Project } from "@/data/projects";
 import type { RepoStats } from "@/lib/github";
+import { asset } from "@/lib/media";
 import { T } from "./ModeProvider";
 
 type Props = {
@@ -27,7 +28,7 @@ export function Repos({ stats, user }: Props) {
   const [shot, setShot] = useState(0);
 
   const list = useMemo(() => PROJECTS.filter((p) => filter === "all" || p.track === filter), [filter]);
-  const demo = (p: Project) => p.demoPath ?? null;
+  const demo = (p: Project) => (p.demoPath ? asset(p.demoPath) : null);
   const source = (p: Project) => (user ? `https://github.com/${user}/${p.repo}` : null);
 
   return (
@@ -52,7 +53,7 @@ export function Repos({ stats, user }: Props) {
             <article className={`repo${p.featured ? " featured" : ""}`} key={p.repo}>
               {p.shots?.length ? (
                 <button type="button" className="repo-shot" onClick={() => { setShot(0); setOverlay({ kind: "shots", p }); }} aria-label={`Open screenshots of ${p.title}`}>
-                  <img src={`/shots/${p.shots[0]}`} alt="" loading="lazy" />
+                  <img src={asset(`/shots/${p.shots[0]}`)} alt="" loading="lazy" />
                   {p.shots.length > 1 && <span className="shot-count">{p.shots.length}</span>}
                 </button>
               ) : null}
@@ -96,7 +97,7 @@ export function Repos({ stats, user }: Props) {
               <iframe src={overlay.url} title={`${overlay.p.title} live demo`} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" />
             ) : (
               <div className="shots">
-                <img src={`/shots/${overlay.p.shots![shot]}`} alt={`${overlay.p.title} screenshot ${shot + 1}`} />
+                <img src={asset(`/shots/${overlay.p.shots![shot]}`)} alt={`${overlay.p.title} screenshot ${shot + 1}`} />
                 {overlay.p.shots!.length > 1 && (
                   <div className="shot-nav">
                     <button type="button" onClick={() => setShot((shot - 1 + overlay.p.shots!.length) % overlay.p.shots!.length)} aria-label="Previous screenshot">Previous</button>

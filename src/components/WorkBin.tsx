@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { WORKS, WORK_FILTERS, type Work } from "@/data/works";
+import { asset } from "@/lib/media";
 import { T } from "./ModeProvider";
 
 export function WorkBin({ mediaBase }: { mediaBase: string }) {
@@ -11,7 +12,7 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
   const video = useRef<HTMLVideoElement>(null);
 
   const list = useMemo(() => WORKS.filter((w) => filter === "all" || w.cat === filter), [filter]);
-  const src = (w: Work) => (mediaBase ? `${mediaBase.replace(/\/$/, "")}/${w.file}` : `/media/${w.file}`);
+  const src = (w: Work) => (mediaBase ? `${mediaBase.replace(/\/$/, "")}/${w.file}` : asset(`/media/${w.file}`));
 
   function pick(w: Work) {
     setCurrent(w);
@@ -35,7 +36,7 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
                   ref={video}
                   key={current.id}
                   src={src(current)}
-                  poster={`/posters/${current.poster}`}
+                  poster={asset(`/posters/${current.poster}`)}
                   controls
                   playsInline
                   autoPlay
@@ -46,7 +47,7 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
                 />
               ) : (
                 <button type="button" className="poster-btn" onClick={() => pick(current)} aria-label={`Play ${current.title}`}>
-                  <img src={`/posters/${current.poster}`} alt="" />
+                  <img src={asset(`/posters/${current.poster}`)} alt="" />
                   <span className="play-badge" aria-hidden="true">▶</span>
                 </button>
               )}
@@ -85,7 +86,7 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
               <li key={w.id}>
                 <button type="button" className={`bin-item${current.id === w.id ? " on" : ""}${w.portrait ? " portrait-item" : ""}`} aria-current={current.id === w.id} onClick={() => pick(w)} aria-label={w.title}>
                   <span className={`bin-thumb${w.portrait ? " portrait" : ""}`}>
-                    <img src={`/posters/${w.poster}`} alt="" loading="lazy" />
+                    <img src={asset(`/posters/${w.poster}`)} alt="" loading="lazy" />
                     {w.portrait && <em>9:16</em>}
                   </span>
                   <span className="bin-text">
