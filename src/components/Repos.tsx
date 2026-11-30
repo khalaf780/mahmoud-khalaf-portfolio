@@ -93,7 +93,7 @@ export function Repos({ stats, user }: Props) {
               <button type="button" onClick={() => setOverlay(null)} aria-label="Close">Close</button>
             </div>
             {overlay.kind === "demo" ? (
-              <iframe src={overlay.url} title={`${overlay.p.title} live demo`} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" loading="lazy" />
+              <iframe src={overlay.url} title={`${overlay.p.title} live demo`} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" />
             ) : (
               <div className="shots">
                 <img src={`/shots/${overlay.p.shots![shot]}`} alt={`${overlay.p.title} screenshot ${shot + 1}`} />

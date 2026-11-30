@@ -91,6 +91,8 @@ with sync_playwright() as p:
 
     def t_projects():
         page.locator("#code").scroll_into_view_if_needed()
+        page.wait_for_timeout(400)
+        page.screenshot(path=os.path.join(SHOTS, "06a-code-grid.png"))
         n_all = page.locator(".repo").count()
         assert n_all == 12, n_all
         assert page.locator(".repo-shot").count() == 12, "every project card must have a cover screenshot"
