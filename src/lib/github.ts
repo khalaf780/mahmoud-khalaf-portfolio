@@ -1,3 +1,11 @@
+const GITHUB_USER_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
+
+export function safeGithubUser(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  return GITHUB_USER_RE.test(trimmed) ? trimmed : null;
+}
+
 export type RepoStats = {
   name: string;
   stars: number;
@@ -9,13 +17,14 @@ export type RepoStats = {
 
 // Server-side fetch with ISR: GitHub is called at most once an hour, never from the browser.
 export async function getRepoStats(): Promise<Record<string, RepoStats>> {
-  const user = process.env.GITHUB_USERNAME;
+  const user = safeGithubUser(process.env.GITHUB_USERNAME);
   if (!user) return {};
   try {
     const headers: HeadersInit = { Accept: "application/vnd.github+json", "User-Agent": "mahmoud-portfolio" };
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`, {
       headers,
+      signal: AbortSignal.timeout(6000),
       next: { revalidate: 3600 }
     });
     if (!res.ok) return {};
@@ -34,11 +43,11 @@ export async function getRepoStats(): Promise<Record<string, RepoStats>> {
 }
 
 export function demoUrl(repo: string): string | null {
-  const user = process.env.GITHUB_USERNAME;
-  return user ? `https://${user.toLowerCase()}.github.io/${repo}/` : null;
+  const user = safeGithubUser(process.env.GITHUB_USERNAME);
+  return user ? `https://${user.toLowerCase()}.github.io/${encodeURIComponent(repo)}/` : null;
 }
 
 export function repoUrl(repo: string): string | null {
-  const user = process.env.GITHUB_USERNAME;
-  return user ? `https://github.com/${user}/${repo}` : null;
+  const user = safeGithubUser(process.env.GITHUB_USERNAME);
+  return user ? `https://github.com/${encodeURIComponent(user)}/${encodeURIComponent(repo)}` : null;
 }

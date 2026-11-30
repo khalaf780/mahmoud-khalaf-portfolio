@@ -26,16 +26,28 @@ export function Contact() {
     return () => window.removeEventListener("prefill-topic", on);
   }, []);
 
+  const [fallbackMailto, setFallbackMailto] = useState<string>(`mailto:${CONTACT.email}`);
+
   async function submitContact(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
+    const payload = {
+      name: String(f.get("name") ?? ""),
+      email: String(f.get("email") ?? ""),
+      topic: String(f.get("topic") ?? ""),
+      message: String(f.get("message") ?? ""),
+      website: String(f.get("website") ?? "")
+    };
+    const subject = encodeURIComponent(`[Portfolio] ${payload.topic} — ${payload.name}`);
+    const body = encodeURIComponent(`From: ${payload.name} (${payload.email})\nTopic: ${payload.topic}\n\n${payload.message}`);
+    setFallbackMailto(`mailto:${CONTACT.email}?subject=${subject}&body=${body}`);
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: f.get("name"), email: f.get("email"), topic: f.get("topic"), message: f.get("message"), website: f.get("website") ?? "" })
+        body: JSON.stringify(payload)
       });
       if (res.ok) { setStatus("ok"); form.reset(); return; }
       setStatus(res.status === 429 ? "limit" : "fail");
@@ -94,7 +106,7 @@ export function Contact() {
           <p id="contact-status" className={`status-line ${status}`} role="status" aria-live="polite">
             {status === "ok" && <T k="contact.ok" />}
             {status === "limit" && <T k="contact.limit" />}
-            {status === "fail" && (<><T k="contact.fail" /> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>)}
+            {status === "fail" && (<><T k="contact.fail" /> <a href={fallbackMailto}>{CONTACT.email}</a></>)}
           </p>
         </form>
 

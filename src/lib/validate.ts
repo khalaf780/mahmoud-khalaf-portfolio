@@ -29,14 +29,13 @@ export const contactSchema = z.object({
   topic: z.enum(TOPICS).default("Other"),
   message: text(10, 2000),
   website: z.string().max(200).optional() // honeypot: real people leave it empty; bots that fill it get a fake success in the route
-});
+}).strict();
 
 export const guestbookSchema = z.object({
   display_name: text(2, 40),
   message: text(3, 280),
   website: z.string().max(200).optional()
-});
+}).strict();
 
 export type ContactInput = z.infer<typeof contactSchema>;
 export type GuestbookInput = z.infer<typeof guestbookSchema>;
-

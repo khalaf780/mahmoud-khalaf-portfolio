@@ -15,17 +15,19 @@ export function hasSupabase(): boolean {
   return supabase() !== null;
 }
 
-// ---- Development fallback so the whole flow is testable without any account ----
+// ---- Bounded development fallback so the whole flow is testable without any account ----
 type Row = Record<string, unknown> & { created_at: string };
+const MAX_MEM_ROWS = 250;
 const mem = { contact: [] as Row[], guest: [] as Row[] };
 
 export const devStore = {
   enabled: () => process.env.NODE_ENV !== "production" && !hasSupabase(),
   addContact(row: Record<string, unknown>) {
+    if (mem.contact.length >= MAX_MEM_ROWS) mem.contact.shift();
     mem.contact.push({ ...row, created_at: new Date().toISOString() });
   },
   addGuest(row: Record<string, unknown>) {
-    // in dev entries are auto-approved so the UI can be exercised end to end
+    if (mem.guest.length >= MAX_MEM_ROWS) mem.guest.shift();
     mem.guest.push({ ...row, approved: true, created_at: new Date().toISOString() });
   },
   guests(): Row[] {

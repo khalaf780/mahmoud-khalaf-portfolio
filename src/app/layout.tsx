@@ -8,16 +8,22 @@ const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], 
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100";
+const site =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3100");
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: "Mahmoud Khalaf | AI video engineer and full-stack developer",
+  title: "Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer",
   description:
-    "AI and generative-video engineer, machine-learning engineer and full-stack developer in Cairo. AI commercial ads, films, ML research and apps with live demos.",
+    "Generative AI video engineer, commercial video editor, workflow automation architect and full-stack developer in Cairo. AI commercial ads, 9:16 UGC, ML research and live web/mobile apps.",
   openGraph: {
-    title: "Mahmoud Khalaf | AI video engineer and full-stack developer",
-    description: "AI commercial ads, films, ML research and apps with live demos.",
+    title: "Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer",
+    description: "AI commercial ads, 9:16 US UGC reels, workflow automation, ML research and live production apps.",
     type: "website",
     images: ["/posters/poster-automotive.jpg"]
   },

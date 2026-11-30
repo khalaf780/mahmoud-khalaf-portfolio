@@ -1,19 +1,19 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validate";
 import { clientIp, hashIp } from "@/lib/ip";
+import { isRateLimited, readSafeJson, verifySameOrigin } from "@/lib/request-guard";
 import { devStore, supabase } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  let json: unknown;
-  try {
-    json = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: "bad_json" }, { status: 400 });
-  }
+  const csrfErr = verifySameOrigin(req);
+  if (csrfErr) return csrfErr;
 
-  const parsed = contactSchema.safeParse(json);
+  const body = await readSafeJson(req, 16_384);
+  if (!body.ok) return body.response;
+
+  const parsed = contactSchema.safeParse(body.data);
   if (!parsed.success) {
     return NextResponse.json({ ok: false, error: "invalid", fields: parsed.error.flatten().fieldErrors }, { status: 422 });
   }
@@ -21,6 +21,10 @@ export async function POST(req: Request) {
   if (website) return NextResponse.json({ ok: true }); // bot: pretend success, store nothing
 
   const ip_hash = hashIp(clientIp(req.headers));
+  if (isRateLimited("contact", ip_hash, 5)) {
+    return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+
   const row = { ...data, ip_hash };
 
   const db = supabase();
@@ -34,7 +38,6 @@ export async function POST(req: Request) {
   }
 
   if (devStore.enabled()) {
-    if (devStore.recent("contact", ip_hash) >= 5) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
     devStore.addContact(row);
     return NextResponse.json({ ok: true, dev: true });
   }

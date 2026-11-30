@@ -1,6 +1,8 @@
 ﻿import { describe, expect, it } from "vitest";
 import { clean, contactSchema, guestbookSchema } from "../src/lib/validate";
 import { hashIp } from "../src/lib/ip";
+import { safeGithubUser } from "../src/lib/github";
+import { isRateLimited, readSafeJson, verifySameOrigin } from "../src/lib/request-guard";
 import { COPY, t } from "../src/lib/copy";
 
 describe("clean()", () => {
@@ -67,6 +69,68 @@ describe("copy", () => {
   });
   it("keeps jokes out of the confidential notice formal text", () => {
     expect(t("work.conf.body", "formal")).toContain("not authorized");
+  });
+});
+
+describe("security guards", () => {
+  it("rejects unexpected extra fields via .strict()", () => {
+    const res = contactSchema.safeParse({
+      name: "Sara",
+      email: "sara@example.com",
+      topic: "Other",
+      message: "Hello Mahmoud, let us talk.",
+      isAdmin: true
+    });
+    expect(res.success).toBe(false);
+  });
+
+  it("blocks cross-origin POST requests", () => {
+    const req = new Request("https://mahmoud.vercel.app/api/contact", {
+      method: "POST",
+      headers: { host: "mahmoud.vercel.app", origin: "https://evil.example", "sec-fetch-site": "cross-site" }
+    });
+    const blocked = verifySameOrigin(req);
+    expect(blocked?.status).toBe(403);
+  });
+
+  it("allows same-origin POST requests", () => {
+    const req = new Request("https://mahmoud.vercel.app/api/contact", {
+      method: "POST",
+      headers: { host: "mahmoud.vercel.app", origin: "https://mahmoud.vercel.app", "sec-fetch-site": "same-origin" }
+    });
+    expect(verifySameOrigin(req)).toBeNull();
+  });
+
+  it("rejects non-JSON content-type and oversized payloads", async () => {
+    const formReq = new Request("http://localhost/api/contact", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: "name=x"
+    });
+    const r1 = await readSafeJson(formReq, 1024);
+    expect(r1.ok).toBe(false);
+    if (!r1.ok) expect(r1.response.status).toBe(415);
+
+    const bigReq = new Request("http://localhost/api/contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ pad: "x".repeat(2048) })
+    });
+    const r2 = await readSafeJson(bigReq, 512);
+    expect(r2.ok).toBe(false);
+    if (!r2.ok) expect(r2.response.status).toBe(413);
+  });
+
+  it("validates GitHub usernames strictly against SSRF/path injection", () => {
+    expect(safeGithubUser("mahmoudakhalaf")).toBe("mahmoudakhalaf");
+    expect(safeGithubUser("evil.com/../../etc")).toBeNull();
+    expect(safeGithubUser("-badstart")).toBeNull();
+  });
+
+  it("enforces sliding-window rate limits", () => {
+    expect(isRateLimited("unit-test", "hash1", 2, 60_000)).toBe(false);
+    expect(isRateLimited("unit-test", "hash1", 2, 60_000)).toBe(false);
+    expect(isRateLimited("unit-test", "hash1", 2, 60_000)).toBe(true);
   });
 });
 

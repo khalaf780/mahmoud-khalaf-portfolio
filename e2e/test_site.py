@@ -131,9 +131,13 @@ with sync_playwright() as p:
     def t_api():
         r = page.request.post(BASE + "/api/contact", data={"name": "x", "email": "bad", "message": "short"})
         assert r.status == 422, r.status
+        r = page.request.post(BASE + "/api/contact", headers={"Origin": "https://evil.example"}, data={"name": "Sara", "email": "s@example.com", "message": "cross site attempt here"})
+        assert r.status == 403, r.status
+        r = page.request.post(BASE + "/api/contact", headers={"Content-Type": "text/plain"}, data="raw text")
+        assert r.status == 415, r.status
         r = page.request.post(BASE + "/api/contact", data={"name": "Bot Bot", "email": "b@example.com", "message": "buy cheap stuff now please", "website": "http://spam"})
         assert r.status == 200 and r.json().get("ok") is True, r.status
-    check("API rejects invalid input and silently drops honeypot bots", t_api)
+    check("API blocks CSRF/bad-mime/invalid input and drops honeypot bots", t_api)
 
     def t_rate():
         statuses = []
@@ -162,7 +166,9 @@ with sync_playwright() as p:
         h = r.headers
         assert h.get("x-content-type-options") == "nosniff"
         assert h.get("x-frame-options") == "SAMEORIGIN"
-    check("security headers present", t_headers)
+        csp = h.get("content-security-policy") or ""
+        assert "frame-ancestors 'self'" in csp and "object-src 'none'" in csp, csp
+    check("security headers & CSP present", t_headers)
 
     def t_console():
         bad = [e for e in errors if "favicon" not in e and "ERR_ABORTED" not in e and "Failed to load resource" not in e]

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { guestbookSchema } from "@/lib/validate";
 import { clientIp, hashIp } from "@/lib/ip";
+import { isRateLimited, readSafeJson, verifySameOrigin } from "@/lib/request-guard";
 import { devStore, supabase } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -23,18 +24,22 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  let json: unknown;
-  try {
-    json = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: "bad_json" }, { status: 400 });
-  }
-  const parsed = guestbookSchema.safeParse(json);
+  const csrfErr = verifySameOrigin(req);
+  if (csrfErr) return csrfErr;
+
+  const body = await readSafeJson(req, 8_192);
+  if (!body.ok) return body.response;
+
+  const parsed = guestbookSchema.safeParse(body.data);
   if (!parsed.success) return NextResponse.json({ ok: false, error: "invalid" }, { status: 422 });
   const { website, ...data } = parsed.data;
   if (website) return NextResponse.json({ ok: true });
 
   const ip_hash = hashIp(clientIp(req.headers));
+  if (isRateLimited("guest", ip_hash, 3)) {
+    return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+
   const row = { ...data, ip_hash, approved: false };
 
   const db = supabase();
@@ -47,7 +52,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, pending: true });
   }
   if (devStore.enabled()) {
-    if (devStore.recent("guest", ip_hash) >= 3) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
     devStore.addGuest(row);
     return NextResponse.json({ ok: true, pending: false, dev: true });
   }

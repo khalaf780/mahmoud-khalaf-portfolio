@@ -6,12 +6,12 @@ import { Journey, Skills } from "@/components/Sections";
 import { Contact } from "@/components/Contact";
 import { Konami } from "@/components/Konami";
 import { T } from "@/components/ModeProvider";
-import { getRepoStats } from "@/lib/github";
+import { getRepoStats, safeGithubUser } from "@/lib/github";
 
 // Server Component: GitHub stats are fetched on the server (cached 1h), never from the browser.
 export default async function Home() {
   const stats = await getRepoStats();
-  const user = process.env.GITHUB_USERNAME ?? null;
+  const user = safeGithubUser(process.env.GITHUB_USERNAME);
   const mediaBase = process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? "";
 
   return (
