@@ -16,7 +16,6 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
   function pick(w: Work) {
     setCurrent(w);
     setStarted(true);
-    // let React swap the src, then play (user gesture is still active)
     requestAnimationFrame(() => video.current?.play().catch(() => {}));
   }
 
@@ -29,36 +28,41 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
 
       <div className="bin-layout">
         <div className="program">
-          <div className={`program-screen${current.portrait ? " portrait" : ""}`}>
-            {started ? (
-              <video
-                ref={video}
-                key={current.id}
-                src={src(current)}
-                poster={`/posters/${current.poster}`}
-                controls
-                playsInline
-                autoPlay
-                preload="metadata"
-                {...(current.confidential
-                  ? { controlsList: "nodownload noremoteplayback", disablePictureInPicture: true, onContextMenu: (e: React.MouseEvent) => e.preventDefault() }
-                  : {})}
-              />
-            ) : (
-              <button type="button" className="poster-btn" onClick={() => pick(current)} aria-label={`Play ${current.title}`}>
-                <img src={`/posters/${current.poster}`} alt="" />
-                <span className="play-badge" aria-hidden="true">▶</span>
-              </button>
-            )}
-            {current.confidential && started && (
-              <div className="wm" aria-hidden="true">
-                CONFIDENTIAL · Ministry of Awqaf AI Center
-                <small>Viewing only. Not authorized for publication, download or redistribution.</small>
-              </div>
-            )}
+          <div className={`program-stage${current.portrait ? " is-portrait" : ""}`}>
+            <div className={`program-screen${current.portrait ? " portrait" : ""}`}>
+              {started ? (
+                <video
+                  ref={video}
+                  key={current.id}
+                  src={src(current)}
+                  poster={`/posters/${current.poster}`}
+                  controls
+                  playsInline
+                  autoPlay
+                  preload="metadata"
+                  {...(current.confidential
+                    ? { controlsList: "nodownload noremoteplayback", disablePictureInPicture: true, onContextMenu: (e: React.MouseEvent) => e.preventDefault() }
+                    : {})}
+                />
+              ) : (
+                <button type="button" className="poster-btn" onClick={() => pick(current)} aria-label={`Play ${current.title}`}>
+                  <img src={`/posters/${current.poster}`} alt="" />
+                  <span className="play-badge" aria-hidden="true">▶</span>
+                </button>
+              )}
+              {current.confidential && started && (
+                <div className="wm" aria-hidden="true">
+                  CONFIDENTIAL · Ministry of Awqaf AI Center
+                  <small>Viewing only. Not authorized for publication, download or redistribution.</small>
+                </div>
+              )}
+            </div>
           </div>
           <div className="program-info">
-            <h3>{current.title}</h3>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+              <h3>{current.title}</h3>
+              {current.portrait && <span className="ratio-pill">9:16 Vertical Reel</span>}
+            </div>
             <p className="meta">{current.catLabel} · {current.year} · {current.duration}</p>
             <p>{current.blurb}</p>
             <ul className="tags">{current.tools.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -79,8 +83,11 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
           <ul className="bin-list">
             {list.map((w) => (
               <li key={w.id}>
-                <button type="button" className={`bin-item${current.id === w.id ? " on" : ""}`} aria-current={current.id === w.id} onClick={() => pick(w)} aria-label={w.title}>
-                  <img src={`/posters/${w.poster}`} alt="" loading="lazy" />
+                <button type="button" className={`bin-item${current.id === w.id ? " on" : ""}${w.portrait ? " portrait-item" : ""}`} aria-current={current.id === w.id} onClick={() => pick(w)} aria-label={w.title}>
+                  <span className={`bin-thumb${w.portrait ? " portrait" : ""}`}>
+                    <img src={`/posters/${w.poster}`} alt="" loading="lazy" />
+                    {w.portrait && <em>9:16</em>}
+                  </span>
                   <span className="bin-text">
                     <b>{w.title}</b>
                     <small>{w.catLabel} · {w.duration}{w.confidential ? " · Confidential" : ""}</small>
@@ -94,4 +101,3 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
     </section>
   );
 }
-

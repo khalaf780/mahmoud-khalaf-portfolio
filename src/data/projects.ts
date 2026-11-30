@@ -80,6 +80,7 @@ export const PROJECTS: Project[] = [
       "AI assistant behind a configurable proxy"
     ],
     stack: ["Flutter", "Dart", "Riverpod", "Dio", "REST"],
+    shots: ["hitu-1.jpg"],
     demoPath: "/demos/hitu-university-app/index.html"
   },
   {
@@ -93,6 +94,7 @@ export const PROJECTS: Project[] = [
       "Moderation, admin panel and premium paywall"
     ],
     stack: ["Flutter", "Node.js", "TypeScript", "PostgreSQL", "Prisma", "Socket.io"],
+    shots: ["mithaq-1.jpg", "mithaq-2.jpg"],
     demoPath: "/demos/mithaq-matchmaking/index.html"
   },
   {
@@ -115,6 +117,7 @@ export const PROJECTS: Project[] = [
     text: "A Streamlit app that trains and runs an Attention U-Net on the LGG brain-MRI dataset and exports a PDF report. For research and education only.",
     bullets: ["Attention U-Net in PyTorch", "Train and inference workflow", "PDF report export"],
     stack: ["Python", "PyTorch", "Streamlit", "OpenCV"],
+    shots: ["neuroscan-1.jpg", "neuroscan-2.jpg"],
     demoPath: "/demos/neuroscan-pro/index.html"
   },
   {
@@ -126,14 +129,16 @@ export const PROJECTS: Project[] = [
       "MovieLens KNN recommender",
       "Face-detection app comparing Haar, DNN and MTCNN"
     ],
-    stack: ["Python", "scikit-learn", "pandas", "OpenCV", "PyTorch"]
+    stack: ["Python", "scikit-learn", "pandas", "OpenCV", "PyTorch"],
+    shots: ["ml-1.jpg"]
   },
   {
     repo: "flutter-games-hub", title: "Flutter mini-games hub", track: "mobile",
     status: "Prototype",
     text: "A launcher with four casual games built with the Flame engine.",
     bullets: ["Tic-Tac-Toe, Snake, Ball and Maze", "Game launcher grid"],
-    stack: ["Flutter", "Flame"], shots: ["games.jpg"],
+    stack: ["Flutter", "Flame"],
+    shots: ["games-live.jpg", "games.jpg"],
     demoPath: "/demos/flutter-games-hub/index.html"
   },
   {
@@ -141,14 +146,16 @@ export const PROJECTS: Project[] = [
     status: "Coursework · UI prototype",
     text: "Desktop Swing screens and a MySQL schema for a supermarket system.",
     bullets: ["Login, registration, home and company forms", "Relational schema for products, invoices and employees"],
-    stack: ["Java", "Swing", "Maven", "MySQL"]
+    stack: ["Java", "Swing", "Maven", "MySQL"],
+    shots: ["java-1.jpg"]
   },
   {
     repo: "dart-practice", title: "Dart practice", track: "mobile",
     status: "Learning exercises",
     text: "Streams, futures and OOP exercises from learning Dart.",
     bullets: ["Async and streams", "Classes, inheritance and encapsulation"],
-    stack: ["Dart"]
+    stack: ["Dart"],
+    shots: ["dart-1.jpg"]
   }
 ];
 

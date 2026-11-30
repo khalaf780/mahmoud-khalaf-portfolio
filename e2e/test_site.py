@@ -67,11 +67,14 @@ with sync_playwright() as p:
 
     def t_ugc():
         page.locator(".bin-filters button", has_text="AI UGC").click()
-        assert page.locator(".bin-item").count() == 3
+        assert page.locator(".bin-item").count() == 1
         page.locator(".bin-item").first.click()
         play_current()
+        # Verify the program screen renders in true 9:16 portrait aspect ratio (height > width)
+        box = page.locator(".program-screen.portrait").bounding_box()
+        assert box and box["height"] > box["width"] * 1.6, box
         page.screenshot(path=os.path.join(SHOTS, "04-work-ugc.png"))
-    check("UGC filter shows 3 vertical ads and plays one", t_ugc)
+    check("UGC filter shows unified 9:16 showcase reel in true vertical player", t_ugc)
 
     def t_confidential():
         page.locator(".bin-filters button", has_text="Films").click()
@@ -90,6 +93,7 @@ with sync_playwright() as p:
         page.locator("#code").scroll_into_view_if_needed()
         n_all = page.locator(".repo").count()
         assert n_all == 12, n_all
+        assert page.locator(".repo-shot").count() == 12, "every project card must have a cover screenshot"
         page.locator("#code .bin-filters button", has_text="AI / ML").click()
         assert page.locator(".repo").count() == 4
         page.locator("#code .bin-filters button", has_text="All").click()
