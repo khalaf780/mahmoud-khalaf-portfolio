@@ -109,11 +109,14 @@ with sync_playwright() as p:
 
     def t_live_demos():
         assert page.get_by_role("button", name="Launch live demo").count() == 8
-        page.get_by_role("button", name="Launch live demo").first.click()
-        page.wait_for_timeout(900)
-        frame = page.frame_locator(".overlay iframe")
-        expect(frame.locator("body")).to_be_visible()
-        page.get_by_role("button", name="Close").click()
+        page.get_by_role("button", name="Launch live demo").nth(1).click()  # ScamShield AI (zero external CDN wait)
+        try:
+            expect(page.locator(".overlay iframe")).to_be_visible()
+            frame = page.frame_locator(".overlay iframe")
+            expect(frame.locator("body")).to_be_visible(timeout=12000)
+        finally:
+            if page.locator(".overlay").count():
+                page.get_by_role("button", name="Close").click()
     check("all 8 projects have working live demos", t_live_demos)
 
     def t_contact():
