@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["React 18", "TypeScript", "Vite", "Tesseract.js", "Gemini API", "Serverless"],
     shots: ["scamshield-1.jpg", "scamshield-2.jpg"],
-    demoPath: "/demos/scamshield-ai/index.html"
+    demoPath: "/demos/scamshield-ai/"
   },
   {
     repo: "plant-disease-robustness-audit", title: "PlantVillage Shortcut & Leakage Audit (PyTorch Research)", track: "ai", featured: true,
@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "Recharts"],
     shots: ["manwa3at-1.jpg", "manwa3at-2.jpg"],
-    demoPath: "/demos/manwa3at-marketplace/index.html"
+    demoPath: "/demos/manwa3at-marketplace/"
   },
   {
     repo: "neuroscan-pro", title: "NeuroScan PRO — Brain MRI Attention U-Net Studio", track: "ai",

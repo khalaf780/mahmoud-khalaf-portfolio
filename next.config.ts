@@ -11,6 +11,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async rewrites() {
+    return [
+      { source: "/demos/:repo", destination: "/demos/:repo/index.html" },
+      { source: "/demos/:repo/", destination: "/demos/:repo/index.html" }
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   }
