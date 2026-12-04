@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"/mahmoud-khalaf-portfolio/_next/static/chunks/2x56povhj78c6.js"
+3:"/mahmoud-khalaf-portfolio/_next/static/chunks/320kcajn3le7v.js"
+4:I[6779,["$2","$3"],"ModeProvider"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+7:I[6779,["$2","$3"],"T"]
+a:I[97367,["$2"],"OutletBoundary"]
+b:"$Sreact.suspense"
+d:"ViewportBoundary"
+e:I[97367,["$2"],"$d"]
+10:"MetadataBoundary"
+11:I[97367,["$2"],"$10"]
+13:I[68027,["$2"],"default",1]
+:HL["/mahmoud-khalaf-portfolio/_next/static/chunks/28rx8hjuse1at.css","style"]
+:HL["/mahmoud-khalaf-portfolio/_next/static/media/8056169c9d560660-s.p.41rroleoq1br7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+8:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L9",[["$","script","script-0",{"src":"/mahmoud-khalaf-portfolio/_next/static/chunks/320kcajn3le7v.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mahmoud-khalaf-portfolio/_next/static/chunks/28rx8hjuse1at.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mahmoud-khalaf-portfolio/_next/static/chunks/2x56povhj78c6.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"_gO8iW_variable qbkTEG_variable AtRWeG_variable _5Rs7ga_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#work","children":"Skip to work"}],["$","$L4",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"notfound","children":[["$","p",null,{"className":"code404","children":"404"}],["$","h1",null,{"children":["$","$L7",null,{"k":"nf.title"}]}],["$","p",null,{"children":["$","$L7",null,{"k":"nf.body"}]}],["$","a",null,{"className":"btn primary","href":"/","children":["$","$L7",null,{"k":"nf.back"}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$Le",null,{"children":"$Lf"}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":"$L12"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$13",[["$","link","0",{"rel":"stylesheet","href":"/mahmoud-khalaf-portfolio/_next/static/chunks/28rx8hjuse1at.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"hluYLhBH7TcxxgQ6aZBMo"}
+14:I[18993,["$2","$3"],"TopBar"]
+15:I[32177,["$2","$3"],"Hero"]
+16:I[84007,["$2","$3"],"WorkBin"]
+17:I[26120,["$2","$3"],"Repos"]
+18:I[12539,["$2","$3"],"Journey"]
+19:I[12539,["$2","$3"],"Skills"]
+1a:I[75854,["$2","$3"],"Contact"]
+1b:I[15117,["$2","$3"],"Konami"]
+9:[["$","$L14",null,{}],["$","main",null,{"children":[["$","$L15",null,{}],["$","$L16",null,{"mediaBase":"https://github.com/khalaf780/mahmoud-khalaf-portfolio/releases/download/v1.0.0-media"}],["$","$L17",null,{"stats":{},"user":null}],["$","$L18",null,{}],["$","$L19",null,{}],["$","$L1a",null,{}]]}],["$","footer",null,{"className":"footer","children":[["$","p",null,{"children":["$","$L7",null,{"k":"footer.line"}]}],["$","a",null,{"href":"#top","children":["$","$L7",null,{"k":"footer.top"}]}]]}],["$","$L1b",null,{}]]
+f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#060D1E"}]]
+1c:I[27201,["$2"],"IconMark"]
+c:null
+12:[["$","title","0",{"children":"Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer"}],["$","meta","1",{"name":"description","content":"Generative AI video engineer, commercial video editor, workflow automation architect and full-stack developer in Cairo. AI commercial ads, 9:16 UGC, ML research and live web/mobile apps."}],["$","meta","2",{"property":"og:title","content":"Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer"}],["$","meta","3",{"property":"og:description","content":"AI commercial ads, 9:16 US UGC reels, workflow automation, ML research and live production apps."}],["$","meta","4",{"property":"og:image","content":"https://khalaf780.github.io/mahmoud-khalaf-portfolio/mahmoud-khalaf-portfolio/posters/poster-automotive.jpg"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:title","content":"Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer"}],["$","meta","8",{"name":"twitter:description","content":"AI commercial ads, 9:16 US UGC reels, workflow automation, ML research and live production apps."}],["$","meta","9",{"name":"twitter:image","content":"https://khalaf780.github.io/mahmoud-khalaf-portfolio/mahmoud-khalaf-portfolio/posters/poster-automotive.jpg"}],["$","link","10",{"rel":"icon","href":"/mahmoud-khalaf-portfolio/favicon.svg"}],["$","$L1c","11",{}]]

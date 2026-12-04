@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظة الروشتات - نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }
+        @media print {
+            nav, .search-filters, .pagination-container, .print-btn { display: none !important; }
+            .bg-white { box-shadow: none; border: 1px solid #e2e8f0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <nav class="bg-blue-700 shadow-md sticky top-0 z-50 text-white">
+        <div class="max-w-[90rem] mx-auto px-2 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center shrink-0">
+                    <svg class="w-7 h-7 text-blue-200 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span class="font-bold text-lg tracking-tight hidden sm:block">بوابة <span class="text-blue-200">المريض</span></span>
+                </div>
+                <div class="hidden xl:flex flex-wrap justify-center items-center gap-1 text-[13px] font-bold">
+                    <a href="PatientDashboard.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">الرئيسية</a>
+                    <a href="insurance.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">التأمين الصحي</a>
+                    <a href="MedicalRecord.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">السجل الطبي</a>
+                    <a href="LabResults.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">التحاليل والأشعة</a>
+                    <a href="MyPrescriptions.html" class="bg-blue-900 shadow-inner px-2 py-1.5 rounded text-white">الروشتات</a>
+                    <a href="BookAppointment.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">حجز موعد</a>
+                    <a href="AdvancedSearch.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">البحث الطبي</a>
+                    <a href="FamilyDependents.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">التابعين</a>
+                    <a href="VaccinationRecord.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">التطعيمات</a>
+                    <a href="VitalsTracker.html" class="hover:bg-blue-600 px-2 py-1.5 rounded text-blue-100 hover:text-white transition">القياسات الحيوية</a>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../index.html" class="hidden xl:block text-xs bg-rose-500 hover:bg-rose-600 px-3 py-1.5 rounded font-bold transition shadow-sm">خروج</a>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="xl:hidden text-white hover:text-blue-200 focus:outline-none p-1">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden xl:hidden bg-blue-800 border-t border-blue-600 shadow-xl max-h-[75vh] overflow-y-auto">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="PatientDashboard.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">الرئيسية</a>
+                <a href="insurance.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">التأمين الصحي</a>
+                <a href="MedicalRecord.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">السجل الطبي</a>
+                <a href="LabResults.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">التحاليل والأشعة</a>
+                <a href="MyPrescriptions.html" class="bg-blue-900 block px-4 py-3 rounded-lg text-base font-bold shadow-inner">الروشتات</a>
+                <a href="BookAppointment.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">حجز موعد</a>
+                <a href="AdvancedSearch.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">البحث الطبى</a>
+                <a href="FamilyDependents.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">إدارة التابعين</a>
+                <a href="VaccinationRecord.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">سجل التطعيمات</a>
+                <a href="VitalsTracker.html" class="hover:bg-blue-700 block px-4 py-3 rounded-lg text-base font-medium transition">القياسات الحيوية</a>
+                <hr class="border-blue-600 my-2">
+                <a href="../index.html" class="bg-rose-500 hover:bg-rose-600 block text-center px-4 py-3 rounded-lg text-base font-bold transition">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full">
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-extrabold text-slate-800">الروشتات الإلكترونية (e-Prescriptions)</h1>
+            <p class="text-slate-500 mt-2 text-sm sm:text-base">توجه لأي صيدلية معتمدة واصرف دواءك برقمك القومي فقط.</p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="search-filters bg-white rounded-2xl shadow-md p-5 mb-6 border border-slate-200">
+            <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="flex-1 w-full sm:w-auto">
+                    <input type="text" id="searchInput" placeholder="ابحث عن رقم الروشتة أو الطبيب..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-400 text-sm transition bg-slate-50">
+                </div>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <select id="statusFilter" class="flex-1 sm:flex-none border border-slate-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-400 text-sm transition bg-slate-50">
+                        <option value="">جميع الحالات</option>
+                        <option value="تم الصرف">مصروفة</option>
+                        <option value="غير مصروفة">غير مصروفة</option>
+                    </select>
+                    <button onclick="exportToPDF()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-lg transition shadow-sm flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8m0 8l-4-2m4 2l4-2"></path></svg>
+                        تحميل PDF
+                    </button>
+                    <button onclick="window.print()" class="print-btn bg-slate-600 hover:bg-slate-700 text-white font-bold px-4 py-2.5 rounded-lg transition shadow-sm flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        طباعة
+                    </button>
+                </div>
+            </div>
+            <div id="searchStats" class="text-slate-500 text-xs mt-3"></div>
+        </div>
+
+        <!-- Prescriptions List -->
+        <div id="prescriptions-list" class="space-y-6"></div>
+
+        <!-- Pagination -->
+        <div class="pagination-container mt-8 flex justify-center items-center gap-2 flex-wrap">
+            <button id="prevBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed">السابق</button>
+            <div id="pageNumbers" class="flex gap-1"></div>
+            <button id="nextBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed">التالي</button>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
+            <h3 class="text-xl font-bold mb-4 text-slate-800">كود QR للروشتة</h3>
+            <div id="qrCodeContainer" class="bg-slate-50 p-6 rounded-xl mb-6 flex justify-center"></div>
+            <p id="qrRxId" class="text-sm text-slate-600 font-mono mb-4"></p>
+            <button onclick="document.getElementById('qrModal').classList.add('hidden')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">إغلاق</button>
+        </div>
+    </div>
+
+    <script src="js/MyPrescriptions.js"></script>
+</body>
+</html>

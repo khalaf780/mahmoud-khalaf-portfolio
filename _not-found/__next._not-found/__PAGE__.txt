@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+2:"/mahmoud-khalaf-portfolio/_next/static/chunks/2x56povhj78c6.js"
+3:I[6779,["$2"],"ModeProvider"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[6779,["$2"],"T"]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+15:I[27201,["$2"],"IconMark"]
+:HL["/mahmoud-khalaf-portfolio/_next/static/chunks/28rx8hjuse1at.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"notfound","children":[["$","p",null,{"className":"code404","children":"404"}],["$","h1",null,{"children":["$","$L6",null,{"k":"nf.title"}]}],["$","p",null,{"children":["$","$L6",null,{"k":"nf.body"}]}],["$","a",null,{"className":"btn primary","href":"/","children":["$","$L6",null,{"k":"nf.back"}]}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mahmoud-khalaf-portfolio/_next/static/chunks/28rx8hjuse1at.css","precedence":"next"}],["$","script","script-0",{"src":"/mahmoud-khalaf-portfolio/_next/static/chunks/2x56povhj78c6.js","async":true}]],["$","html",null,{"lang":"en","className":"_gO8iW_variable qbkTEG_variable AtRWeG_variable _5Rs7ga_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#work","children":"Skip to work"}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","main",null,{"className":"notfound","children":[["$","p",null,{"className":"code404","children":"404"}],["$","h1",null,{"children":["$","$L6",null,{"k":"nf.title"}]}],["$","p",null,{"children":["$","$L6",null,{"k":"nf.body"}]}],["$","a",null,{"className":"btn primary","href":"/","children":["$","$L6",null,{"k":"nf.back"}]}]]}],[]]}]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#060D1E"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer"}],["$","meta","1",{"name":"description","content":"Generative AI video engineer, commercial video editor, workflow automation architect and full-stack developer in Cairo. AI commercial ads, 9:16 UGC, ML research and live web/mobile apps."}],["$","meta","2",{"property":"og:title","content":"Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer"}],["$","meta","3",{"property":"og:description","content":"AI commercial ads, 9:16 US UGC reels, workflow automation, ML research and live production apps."}],["$","meta","4",{"property":"og:image","content":"https://khalaf780.github.io/mahmoud-khalaf-portfolio/mahmoud-khalaf-portfolio/posters/poster-automotive.jpg"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:title","content":"Mahmoud Khalaf | AI Video Director, Editor & Full-Stack Engineer"}],["$","meta","8",{"name":"twitter:description","content":"AI commercial ads, 9:16 US UGC reels, workflow automation, ML research and live production apps."}],["$","meta","9",{"name":"twitter:image","content":"https://khalaf780.github.io/mahmoud-khalaf-portfolio/mahmoud-khalaf-portfolio/posters/poster-automotive.jpg"}],["$","link","10",{"rel":"icon","href":"/mahmoud-khalaf-portfolio/favicon.svg"}],["$","$L15","11",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$8"}},"a":"$@17","u":"$@18","b":"hluYLhBH7TcxxgQ6aZBMo"}
+f:null
+8:300
+18:true
+8:C
+17:0
+a:"$undefined"
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب فحوصات - نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }</style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <nav class="bg-emerald-700 shadow-md sticky top-0 z-50 text-white">
+        <div class="max-w-[90rem] mx-auto px-2 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center shrink-0">
+                    <svg class="w-7 h-7 text-emerald-200 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    <span class="font-bold text-lg tracking-tight hidden sm:block">بوابة <span class="text-emerald-200">الطبيب</span></span>
+                </div>
+                
+                <div class="hidden xl:flex flex-wrap justify-center items-center gap-1 text-[13px] font-bold">
+                    <a href="DoctorDashboard.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">الرئيسية</a>
+                    <a href="PatientHistory.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">التاريخ المرضي</a>
+                    <a href="E_Prescription.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">إصدار روشتة</a>
+                    <a href="DigitalReferral.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">نظام الإحالة</a>
+                    <a href="ClinicalNotes.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">الملاحظات (SOAP)</a>
+                    <a href="OrderTests.html" class="bg-emerald-900 shadow-inner px-2 py-1.5 rounded text-white">طلب فحوصات</a>
+                    <a href="ResultsInbox.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">صندوق النتائج</a>
+                    <a href="RefillRequests.html" class="hover:bg-emerald-600 px-2 py-1.5 rounded text-emerald-100 hover:text-white transition">تجديد الأدوية</a>
+                </div>
+                
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../index.html" class="hidden xl:block text-xs bg-rose-500 hover:bg-rose-600 px-3 py-1.5 rounded font-bold transition shadow-sm">خروج</a>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="xl:hidden text-white hover:text-emerald-200 focus:outline-none p-1">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-emerald-800 border-t border-emerald-600 shadow-xl max-h-[75vh] overflow-y-auto">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="DoctorDashboard.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">الرئيسية</a>
+                <a href="PatientHistory.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">التاريخ المرضي</a>
+                <a href="E_Prescription.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">إصدار روشتة</a>
+                <a href="DigitalReferral.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">نظام الإحالة</a>
+                <a href="ClinicalNotes.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">الملاحظات الطبية</a>
+                <a href="OrderTests.html" class="bg-emerald-900 block px-4 py-3 rounded-lg text-base font-bold shadow-inner">طلب فحوصات</a>
+                <a href="ResultsInbox.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">صندوق النتائج</a>
+                <a href="RefillRequests.html" class="hover:bg-emerald-700 block px-4 py-3 rounded-lg text-base font-medium transition">تجديد الأدوية المزمنة</a>
+                <hr class="border-emerald-600 my-2">
+                <a href="../index.html" class="bg-rose-500 hover:bg-rose-600 block text-center px-4 py-3 rounded-lg text-base font-bold transition">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full">
+        <div class="mb-6 border-b border-slate-200 pb-4">
+            <h1 class="text-3xl font-extrabold text-slate-800">طلب تحاليل وأشعة (Digital Orders)</h1>
+            <p class="text-slate-500 mt-2">إصدار طلب رقمي يذهب مباشرة لملف المريض لتنفيذه في أي معمل معتمد.</p>
+        </div>
+
+        <form id="orderTestsForm" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="mb-6">
+                <label class="block text-slate-700 text-sm font-bold mb-2">الرقم القومي للمريض</label>
+                <input type="text" id="patient-nid" maxlength="14" required class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition font-mono text-lg" placeholder="14 رقم">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <label class="block text-blue-800 text-sm font-bold mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        التحاليل المعملية (Labs)
+                    </label>
+                    <textarea rows="3" class="w-full border border-blue-200 rounded-lg px-3 py-2 outline-none focus:border-blue-500 bg-white" placeholder="مثال: CBC, Lipid Profile, HbA1c..."></textarea>
+                </div>
+
+                <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                    <label class="block text-indigo-800 text-sm font-bold mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        الأشعة والتصوير (Scans)
+                    </label>
+                    <textarea rows="3" class="w-full border border-indigo-200 rounded-lg px-3 py-2 outline-none focus:border-indigo-500 bg-white" placeholder="مثال: X-Ray Chest, MRI Brain..."></textarea>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-slate-700 text-sm font-bold mb-2">ملاحظات لفني المعمل أو الأشعة (Clinical Notes for Lab)</label>
+                <textarea rows="2" class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:border-emerald-500 transition bg-slate-50" placeholder="مثال: يرجى التركيز على منطقة الكبد..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-10 rounded-xl transition shadow-md">
+                إصدار الطلب للمريض
+            </button>
+        </form>
+    </main>
+
+    <script src="../js/index.js"></script>
+    <script src="js/OrderTests.js"></script>
+</body>
+</html>

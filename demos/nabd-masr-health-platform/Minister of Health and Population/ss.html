@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة الرقابة المركزية | وزارة الصحة والسكان</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        * { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+        body { font-family: 'Cairo', sans-serif; transition: all 0.3s ease; }
+
+        /* Light Mode */
+        html.light {
+            background-color: #ffffff;
+        }
+        html.light body,
+        html.light * {
+            color: #0f172a !important;
+        }
+        html.light .text-slate-500,
+        html.light .text-slate-400 {
+            color: #64748b !important;
+        }
+        html.light .bg-white,
+        html.light .bg-slate-50 {
+            background-color: #ffffff !important;
+        }
+        html.light .border-slate-200 {
+            border-color: #e2e8f0 !important;
+        }
+
+        /* Dark Mode */
+        html.dark {
+            background-color: #0a0e27;
+        }
+        html.dark body,
+        html.dark * {
+            color: #ffffff !important;
+        }
+        html.dark .text-slate-500,
+        html.dark .text-slate-400 {
+            color: #cbd5e1 !important;
+        }
+        html.dark .bg-white,
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-800 {
+            background-color: #111827 !important;
+        }
+        html.dark .border-slate-200 {
+            border-color: #1f2937 !important;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        .spinner { border-top-color: #3b82f6; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-900 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header Section -->
+    <header class="bg-[#1e3a8a] text-white p-3 flex justify-between items-center shadow-2xl relative z-10 border-b border-blue-800">
+        <div class="flex items-center gap-4">
+            <div class="bg-white p-1 rounded-lg cursor-pointer hover:scale-105 transition" onclick="document.getElementById('logo-upload').click()" title="اضغط لتغيير الشعار">
+                <img id="header-logo" src="../assets/avatar.svg" alt="شعار مصر" class="h-10 w-10">
+                <input type="file" id="logo-upload" accept="image/*" style="display: none;">
+            </div>
+            <div class="border-r pr-4 border-blue-700">
+                <h1 class="text-xl font-black tracking-tight leading-none">منظومة الرقابة المركزية</h1>
+                <p class="text-[10px] opacity-70 mt-1 uppercase">جمهورية مصر العربية - وزارة الصحة والسكان</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-8">
+            <div class="hidden lg:block text-center border-l pl-8 border-blue-700">
+                <p class="text-[10px] opacity-60">توقيت النظام المركزي</p>
+                <p id="system-clock" class="font-mono font-bold text-sm tracking-widest">00:00:00</p>
+            </div>
+            
+            <div class="flex items-center gap-5">
+                <div class="relative cursor-pointer hover:scale-110 transition">
+                    <span class="absolute -top-1 -right-1 bg-rose-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">3</span>
+                    <span class="text-xl">🔔</span>
+                </div>
+                <button id="theme-toggle" class="p-2 hover:bg-blue-800 dark:hover:bg-blue-900 rounded-full transition text-lg" title="تبديل الوضع الليلي">🌙</button>
+                <div class="h-10 w-[1px] bg-blue-700 dark:bg-blue-600 mx-2"></div>
+                
+                <!-- هنا الصورة الدائرية التي يمكن تغييرها -->
+                <div onclick="document.getElementById('profile-upload').click()" 
+                     class="w-10 h-10 bg-gradient-to-tr from-blue-400 to-blue-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg cursor-pointer hover:ring-4 ring-blue-500/30 transition overflow-hidden">
+                    <img id="profile-pic" src="../assets/avatar.svg" alt="صورة المستخدم" class="w-full h-full object-cover">
+                </div>
+                <input type="file" id="profile-upload" accept="image/*" style="display: none;">
+
+                <div class="text-left hidden sm:block">
+                    <p class="font-bold text-sm">مسؤول تجريبي</p>
+                    <p class="text-[10px] opacity-60">وزير الصحة والسكان</p>
+                </div>
+
+                <div class="h-10 w-[1px] bg-blue-700 dark:bg-blue-600 mx-2"></div>
+                <button onclick="logout()" class="logout-btn px-4 py-2 bg-rose-600 hover:bg-rose-700 dark:hover:bg-rose-800 text-white rounded-lg text-sm font-bold flex items-center gap-2" title="تسجيل الخروج">🚪 خروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- باقي الصفحة كما هو بدون أي تغيير -->
+    <div class="flex flex-1 overflow-hidden">
+        <aside class="w-80 bg-white dark:bg-slate-800 border-l border-slate-200 dark:border-slate-700 flex flex-col shadow-2xl transition-all duration-300 z-10">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-700 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-black text-slate-800 dark:text-slate-100 text-sm flex items-center gap-2">
+                        <span class="text-blue-600 text-lg">🗺️</span> القطاعات الجغرافية
+                    </h2>
+                    <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded-full">27 محافظة</span>
+                </div>
+                <div class="relative">
+                    <input type="text" id="sidebar-search" placeholder="ابحث عن محافظة..." 
+                           class="w-full p-2.5 bg-slate-50 dark:bg-slate-700 rounded-xl text-xs border border-slate-200 dark:border-slate-600 focus:ring-2 focus:ring-blue-500 outline-none transition-all pr-9 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400">
+                    <span class="absolute right-3 top-2.5 opacity-40">🔍</span>
+                </div>
+            </div>
+            <div id="gov-list-container" class="flex-1 overflow-y-auto sidebar-scroll p-3 space-y-2">
+                <!-- Dynamic Content via JS -->
+            </div>
+        </aside>
+
+        <main class="flex-1 p-6 overflow-y-auto bg-white dark:bg-slate-900 relative">
+            <div id="kpi-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 tracking-tight">📈 منحنى الإشغال القومي (7 أيام)</h3>
+                        <div class="flex gap-2">
+                            <span class="flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-2 py-1 rounded">● مستقر</span>
+                        </div>
+                    </div>
+                    <canvas id="mainTrendChart" height="100"></canvas>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-800 dark:text-slate-100 mb-6">📊 تصنيف الحالات الجاري</h3>
+                    <div class="relative h-64 flex items-center justify-center">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden mb-12">
+                <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                            بيان المنشآت الطبية: <span id="view-indicator" class="text-blue-600 dark:text-blue-400">القاهرة</span>
+                        </h2>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">يتم تحديث البيانات كل 15 ثانية تلقائياً</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="refreshData()" class="px-4 py-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-xl hover:bg-blue-100 dark:hover:bg-blue-800/50 transition text-xs font-bold flex items-center gap-2">🔄 تحديث فوري</button>
+                        <button class="px-4 py-2 bg-slate-800 text-white rounded-xl hover:bg-slate-700 transition text-xs font-bold">📥 تصدير التقرير</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-700 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider">
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-600">كود المنشأة</th>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-600">اسم المنشأة</th>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-600">الأقسام الرئيسية</th>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-600 text-center">إشغال الرعاية</th>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-600">الحالة التشغيلية</th>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-600 text-left">التفاصيل</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hospital-table-body" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="info-modal" class="fixed inset-0 z-[120] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-2xl shadow-2xl transform transition-all scale-95 opacity-0 duration-300" id="modal-content">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                <h3 id="modal-title" class="text-xl font-black text-slate-800 dark:text-slate-100">تفاصيل المنشأة</h3>
+                <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-xl font-bold text-slate-800 dark:text-slate-200">×</button>
+            </div>
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 dark:bg-slate-700 p-4 rounded-2xl">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase mb-1">المدير الطبي</p>
+                            <p class="font-bold text-slate-700 dark:text-slate-200" id="modal-director">د. محمد عبد الرحمن</p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-700 p-4 rounded-2xl">
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase mb-1">تاريخ آخر تفتيش</p>
+                            <p class="font-bold text-slate-700 dark:text-slate-200">اليوم - 10:30 صباحاً</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-2xl border border-blue-100 dark:border-blue-800/50">
+                            <p class="text-[10px] text-blue-400 dark:text-blue-300 font-bold uppercase mb-1">الطاقة الاستيعابية</p>
+                            <p class="font-black text-blue-700 dark:text-blue-300 text-2xl">140 سرير</p>
+                        </div>
+                        <div class="bg-emerald-50 dark:bg-emerald-900/30 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-800/50">
+                            <p class="text-[10px] text-emerald-400 dark:text-emerald-300 font-bold uppercase mb-1">الأكسجين المركزي</p>
+                            <p class="font-black text-emerald-700 dark:text-emerald-300">مكتمل الاستهلاك (98%)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 bg-amber-50 dark:bg-amber-900/30 rounded-2xl border border-amber-100 dark:border-amber-800/50">
+                    <p class="text-xs text-amber-700 dark:text-amber-300 font-bold leading-relaxed italic">ملاحظة الرقابة: يرجى متابعة أعمال الصيانة في الدور الرابع، المنشأة تعمل بطاقة كاملة في استقبال حالات الطوارئ.</p>
+                </div>
+            </div>
+            <div class="p-6 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+                <button onclick="closeModal()" class="bg-slate-800 text-white px-8 py-3 rounded-2xl font-bold text-sm shadow-xl hover:bg-slate-700 transition">إغلاق المعاينة</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ss.js"></script>
+
+    <!-- كود تغيير صورة المستخدم -->
+    <script>
+        document.getElementById('profile-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('profile-pic').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

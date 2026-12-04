@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="font-bold text-xl tracking-tight text-slate-800">
+                        نبض <span class="text-rose-600">مصر</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="index.html" class="text-slate-600 hover:text-rose-600 px-3 py-2 font-medium">الرئيسية</a>
+                    <a href="register.html" class="bg-rose-600 text-white hover:bg-rose-700 px-4 py-2 rounded-lg font-semibold shadow-md transition">
+                        حساب جديد
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+            <div class="bg-blue-600 p-6 text-center text-white">
+                <h2 class="text-2xl font-bold">تسجيل الدخول الموحد</h2>
+                <p class="text-blue-100 text-sm mt-2">مرحباً بعودتك إلى نبض مصر</p>
+            </div>
+
+            <div class="p-8">
+                <form id="loginForm">
+                    <div id="errorMessage" class="hidden mb-4 text-sm text-white bg-red-500 p-3 rounded-lg text-center animate-pulse"></div>
+
+                    <!-- اختيار نوع التسجيل -->
+                    <div class="mb-6">
+                        <label class="block text-slate-700 text-sm font-bold mb-3">اختر نوع الدخول</label>
+                        <div class="flex gap-3">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="loginType" value="admin" checked class="w-4 h-4">
+                                <span class="ml-2 text-slate-700 text-sm font-semibold">مسؤول النظام</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="loginType" value="system" class="w-4 h-4">
+                                <span class="ml-2 text-slate-700 text-sm font-semibold">المنظومة المركزية</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-slate-700 text-sm font-bold mb-2">الرقم القومي (14 رقم)</label>
+                        <input type="text" id="login-nid" maxlength="14" pattern="\d{14}"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"
+                            placeholder="11111111111111" value="11111111111111">
+                    </div>
+
+                    <div class="mb-6" id="passwordField">
+                        <label class="block text-slate-700 text-sm font-bold mb-2">كلمة المرور</label>
+                        <input type="password" id="login-password"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"
+                            placeholder="admin" value="admin">
+                        <p class="text-[11px] text-slate-400 mt-2">نسخة تجريبية (DEMO): الرقم القومي 11111111111111 — كلمة المرور <span class="font-bold">admin</span> (مسؤول النظام) أو <span class="font-bold">demo</span> (المنظومة المركزية). أو استخدم الدخول السريع أدناه.</p>
+                    </div>
+
+                    <button type="submit" id="submitBtn"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-md flex justify-center items-center">
+                        <span id="btnText">دخول</span>
+                        <div id="loader" class="hidden border-2 border-t-transparent border-white w-5 h-5 rounded-full animate-spin mr-2"></div>
+                    </button>
+
+                    <div class="mt-4 text-center">
+                        <a href="forgot-password.html" class="text-blue-600 font-bold hover:underline text-sm">
+                            نسيت كلمة المرور؟
+                        </a>
+                    </div>
+                </form>
+
+                <div class="mt-6 border-t border-slate-100 pt-5" id="demo-access">
+                    <p class="text-center text-slate-500 text-xs font-bold mb-3">دخول سريع للعرض التجريبي (Demo mode — بيانات وهمية)</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+                        <button type="button" data-demo="patient" class="py-2 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">بوابة المريض</button>
+                        <button type="button" data-demo="doctor" class="py-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">بوابة الطبيب</button>
+                        <button type="button" data-demo="pharmacy" class="py-2 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100">بوابة الصيدلية</button>
+                        <button type="button" data-demo="hospital" class="py-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">بوابة المستشفى</button>
+                        <button type="button" data-demo="system" class="py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">وزارة الصحة (المنظومة)</button>
+                        <button type="button" data-demo="admin" class="py-2 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">لوحة المسؤول</button>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center border-t border-slate-100 pt-6">
+                    <p class="text-slate-500 text-sm">
+                        ليس لديك حساب؟
+                        <a href="register.html" class="text-blue-600 font-bold hover:underline">
+                            إنشاء حساب جديد
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const nid = document.getElementById("login-nid").value.trim();
+            const password = document.getElementById("login-password").value.trim();
+            const loginType = document.querySelector('input[name="loginType"]:checked').value;
+            const submitBtn = document.getElementById("submitBtn");
+            const btnText = document.getElementById("btnText");
+            const loader = document.getElementById("loader");
+            const errorDiv = document.getElementById("errorMessage");
+
+            // التحقق من البيانات حسب نوع التسجيل
+            let isValid = false;
+            let redirectPath = "";
+            let userData = {};
+
+            if (loginType === "admin") {
+                // بيانات Admin
+                if (nid === "11111111111111" && password === "admin") {
+                    isValid = true;
+                    redirectPath = "AdminDashboard.html";
+                    userData = {
+                        id: 1,
+                        name: "مسؤول النظام",
+                        role: "admin",
+                        nid: nid
+                    };
+                }
+            } else if (loginType === "system") {
+                // بيانات المنظومة المركزية - كلمة مرور موقتة
+                if (nid === "11111111111111" && password === "demo") {
+                    isValid = true;
+                    redirectPath = "Minister of Health and Population/ss.html";
+                    userData = {
+                        id: 2,
+                        name: "مسؤول المنظومة المركزية",
+                        role: "system",
+                        nid: nid
+                    };
+                }
+            }
+
+            if (!isValid) {
+                errorDiv.textContent = "الرقم القومي أو كلمة المرور غير صحيحة";
+                errorDiv.classList.remove("hidden");
+                return;
+            }
+
+            errorDiv.classList.add("hidden");
+
+            // عرض loading
+            submitBtn.disabled = true;
+            btnText.textContent = "جاري الدخول...";
+            loader.classList.remove("hidden");
+
+            // محاكاة تأخير
+            setTimeout(() => {
+                // تخزين بيانات المستخدم
+                localStorage.setItem("user", JSON.stringify(userData));
+
+                // التوجيه حسب نوع الدخول
+                window.location.href = redirectPath;
+            }, 1000);
+        });
+
+        // ---- Demo quick access (static demo mode: no backend, mock users only)
+        const DEMO_USERS = {
+            patient:  { id: 10, name: "أحمد محمود سليمان", role: "patient",  nid: "29001010100011", redirect: "patients/PatientDashboard.html" },
+            doctor:   { id: 11, name: "د. يوسف حسن علي",   role: "doctor",   nid: "28001010100051", redirect: "doctors/DoctorDashboard.html" },
+            pharmacy: { id: 12, name: "صيدلية النور (فرع المعادي)", role: "pharmacy", nid: "30501010200062", redirect: "pharmacies/PharmacyDashboard.html" },
+            hospital: { id: 13, name: "مستشفى النيل التخصصي", role: "hospital", nid: "27501010100071", redirect: "hospitals/HospitalDashboard.html" },
+            system:   { id: 2,  name: "مسؤول المنظومة المركزية", role: "system", nid: "11111111111111", redirect: "Minister of Health and Population/ss.html" },
+            admin:    { id: 1,  name: "مسؤول النظام", role: "admin", nid: "11111111111111", redirect: "AdminDashboard.html" }
+        };
+        document.querySelectorAll("[data-demo]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const u = DEMO_USERS[btn.dataset.demo];
+                const redirect = u.redirect;
+                const stored = Object.assign({}, u);
+                delete stored.redirect;
+                localStorage.setItem("user", JSON.stringify(stored));
+                window.location.href = redirect;
+            });
+        });
+    </script>
+</body>
+</html>

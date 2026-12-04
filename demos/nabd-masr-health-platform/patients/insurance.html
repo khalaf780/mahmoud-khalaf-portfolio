@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>اختيار نوع التأمين الصحي – منظومة الرقابة المركزية</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .gov-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    }
+
+    .insurance-card {
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid #e2e8f0;
+    }
+
+    .insurance-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      border-color: #3b82f6;
+    }
+
+    .insurance-card.active {
+      border-color: #1e40af;
+      box-shadow: 0 0 0 4px rgba(30,64,175,0.15);
+    }
+
+    .sub-item {
+      transition: all 0.2s ease;
+    }
+
+    .sub-item:hover,
+    .sub-item.selected {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .toast-enter {
+      animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes toastIn {
+      from { transform: translateY(100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .modal-enter {
+      animation: modalIn 0.3s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="gov-header text-white">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex items-center justify-between">
+        <!-- زر الرجوع -->
+        <button onclick="goBack()" 
+                class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-3 rounded-2xl transition text-white font-medium">
+          <span class="text-2xl leading-none">←</span>
+          <span>رجوع</span>
+        </button>
+
+        <div>
+          <h1 class="text-3xl font-black tracking-tight">اختيار نوع التأمين الصحي</h1>
+          <p class="mt-2 text-blue-100 text-lg opacity-90">
+            يرجى تحديد النوع المناسب لحالتك لاستكمال ملفك الطبي بدقة
+          </p>
+        </div>
+
+        <div class="hidden md:block">
+          <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
+            <p class="text-sm">رقم المريض</p>
+            <p class="text-xl font-bold">P-{{patientId}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- Initial Loading overlay -->
+    <div id="initialLoadingOverlay" class="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex items-center justify-center">
+      <div class="text-center">
+        <div class="animate-spin h-14 w-14 mx-auto border-4 border-blue-600 border-t-transparent rounded-full"></div>
+        <p class="mt-6 text-xl font-semibold text-slate-700">جاري تحميل بيانات التأمين...</p>
+      </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+      <div class="text-center">
+        <div class="animate-spin h-14 w-14 mx-auto border-4 border-blue-600 border-t-transparent rounded-full"></div>
+        <p class="mt-6 text-xl font-semibold text-slate-700">جاري حفظ بيانات التأمين...</p>
+      </div>
+    </div>
+
+    <!-- نوع التأمين الأساسي -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+        <span class="text-3xl">🏥</span>
+        اختر نوع التأمين الصحي
+      </h2>
+
+      <div id="insuranceTypesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- يتم ملؤها بالجافا سكريبت -->
+      </div>
+    </section>
+
+    <!-- لوحة التفاصيل -->
+    <section id="detailsSection" class="hidden bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
+      <div class="flex items-center justify-between mb-8">
+        <h2 id="detailsTitle" class="text-2xl font-bold text-slate-800 flex items-center gap-3"></h2>
+        <button id="backToTypesBtn" class="text-blue-700 hover:text-blue-900 font-medium flex items-center gap-2">
+          <span>←</span> العودة للأنواع الرئيسية
+        </button>
+      </div>
+
+      <div id="subCategoriesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <div class="mt-10 flex justify-end">
+        <button id="confirmSelectionBtn" class="px-10 py-4 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl text-lg transition shadow-md disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          تأكيد الاختيار
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 transform hidden toast-enter">
+    <div class="bg-green-600 text-white px-8 py-4 rounded-xl shadow-2xl flex items-center gap-4 text-lg font-medium">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+      </svg>
+      <span>تم حفظ نوع التأمين بنجاح</span>
+    </div>
+  </div>
+
+  <!-- تأكيد Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/60 modal-enter">
+    <div class="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 shadow-2xl">
+      <h3 class="text-2xl font-bold text-slate-800 mb-4">تأكيد اختيار التأمين</h3>
+      <p class="text-slate-600 mb-8 text-lg leading-relaxed">
+        هل أنت متأكد من اختيار
+        <span id="modalInsuranceName" class="font-bold text-blue-700"></span>
+        ؟
+      </p>
+
+      <div class="flex gap-4 justify-end">
+        <button id="cancelModalBtn" class="px-8 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium rounded-xl transition">
+          إلغاء
+        </button>
+        <button id="saveModalBtn" class="px-8 py-3 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl transition shadow">
+          نعم، تأكيد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/insurance.js"></script>
+</body>
+</html>

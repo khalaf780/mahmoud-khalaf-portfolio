@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NeuroScan PRO — Attention U-Net Interactive Preview</title>
+<style>
+  :root{--bg:#060d1e;--panel:#0b162f;--panel2:#112143;--edge:#1e3460;--ink:#f1f5f9;--muted:#98aecf;--sky:#38bdf8;--bronze:#d4a373;--purple:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding:20px}
+  .wrap{max-width:980px;margin:0 auto;display:grid;gap:16px}
+  .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--edge);padding-bottom:12px}
+  .warn{font-size:.78rem;padding:4px 10px;border-radius:6px;background:rgba(212,163,115,.14);border:1px solid rgba(212,163,115,.4);color:#f3dfc8}
+  .grid{display:grid;grid-template-columns:1fr 310px;gap:16px}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:16px;display:grid;gap:12px;align-content:start}
+  canvas{width:100%;max-width:440px;aspect-ratio:1/1;border-radius:8px;border:1px solid var(--edge);background:#02040a;margin:0 auto;display:block}
+  label{display:grid;gap:5px;font-size:.84rem;color:var(--muted)}
+  input[type=range],select{width:100%;accent-color:var(--sky);background:var(--panel2);color:var(--ink);border:1px solid var(--edge);padding:6px;border-radius:6px}
+  .stat{display:flex;justify-content:space-between;padding:8px 10px;background:var(--panel2);border-radius:6px;font-size:.85rem}
+  .stat b{color:var(--sky)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 style="font-size:1.3rem">NeuroScan PRO — Attention U-Net Segmentation Simulator</h1>
+      <p style="color:var(--muted);font-size:.85rem">Interactive FLAIR slice + attention gate probability overlay preview.</p>
+    </div>
+    <span class="warn">Research &amp; Education Demo Only · Not a Medical Device</span>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <canvas id="cv" width="380" height="380"></canvas>
+    </div>
+    <div class="card">
+      <label>Synthetic TCGA Slice Preset
+        <select id="slice">
+          <option value="0">Slice #14 — Left Frontal Hyperintensity</option>
+          <option value="1">Slice #22 — Right Temporal Lesion</option>
+          <option value="2">Slice #09 — Control (No Lesion)</option>
+        </select>
+      </label>
+      <label>Probability Threshold (<span id="thVal">0.50</span>)
+        <input type="range" id="th" min="0.2" max="0.85" step="0.05" value="0.5" />
+      </label>
+      <label>Mask Overlay Opacity (<span id="opVal">65%</span>)
+        <input type="range" id="op" min="0" max="100" step="5" value="65" />
+      </label>
+      <div class="stat"><span>Region Area (est.)</span><b id="areaTxt">—</b></div>
+      <div class="stat"><span>Mean Gate Activation</span><b id="confTxt">—</b></div>
+      <div class="stat"><span>Architecture</span><b style="color:var(--purple)">Attention U-Net (PyTorch)</b></div>
+    </div>
+  </div>
+</div>
+<script>
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const presets = [{x:142,y:150,rx:34,ry:26},{x:236,y:205,rx:28,ry:32},null];
+function draw(){
+  const idx = +document.getElementById("slice").value;
+  const th = +document.getElementById("th").value;
+  const op = +document.getElementById("op").value / 100;
+  document.getElementById("thVal").textContent = th.toFixed(2);
+  document.getElementById("opVal").textContent = Math.round(op*100)+"%";
+
+  ctx.fillStyle = "#040711"; ctx.fillRect(0,0,380,380);
+  // Stylized axial brain contour
+  const g = ctx.createRadialGradient(190,190,20,190,190,155);
+  g.addColorStop(0,"#3a4660"); g.addColorStop(0.7,"#232c40"); g.addColorStop(1,"#0c1220");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(190,190,132,154,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#556585"; ctx.lineWidth = 3; ctx.stroke();
+  // Ventricles
+  ctx.fillStyle = "#0c1324";
+  ctx.beginPath(); ctx.ellipse(174,182,11,28,-0.2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(206,182,11,28,0.2,0,Math.PI*2); ctx.fill();
+
+  const p = presets[idx];
+  if(!p){
+    document.getElementById("areaTxt").textContent = "0.00 cm²";
+    document.getElementById("confTxt").textContent = "0.04 (Negative)";
+    return;
+  }
+  const scale = Math.max(0.45, 1.25 - th * 0.85);
+  const rx = p.rx * scale, ry = p.ry * scale;
+  // FLAIR bright spot
+  const lg = ctx.createRadialGradient(p.x,p.y,2,p.x,p.y,p.rx*1.2);
+  lg.addColorStop(0,"rgba(235,242,255,0.85)"); lg.addColorStop(1,"rgba(235,242,255,0)");
+  ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(p.x,p.y,p.rx*1.2,p.ry*1.2,0.3,0,Math.PI*2); ctx.fill();
+
+  // Attention U-Net mask overlay
+  ctx.save();
+  ctx.fillStyle = `rgba(167, 139, 250, ${op * 0.65})`;
+  ctx.strokeStyle = `rgba(56, 189, 248, ${Math.min(1, op + 0.25)})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(p.x,p.y,rx,ry,0.3,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  const area = (Math.PI * rx * ry / (380*380) * 25).toFixed(2);
+  document.getElementById("areaTxt").textContent = area + " cm²";
+  document.getElementById("confTxt").textContent = (0.93 - th * 0.08).toFixed(2);
+}
+["slice","th","op"].forEach(id => document.getElementById(id).oninput = draw);
+draw();
+</script>
+</body>
+</html>
