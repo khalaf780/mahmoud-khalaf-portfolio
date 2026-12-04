@@ -4,6 +4,7 @@ import { hashIp } from "../src/lib/ip";
 import { safeGithubUser } from "../src/lib/github";
 import { isRateLimited, readSafeJson, verifySameOrigin } from "../src/lib/request-guard";
 import { COPY, t } from "../src/lib/copy";
+import { WORKS } from "../src/data/works";
 
 describe("clean()", () => {
   it("strips control characters but keeps newlines", () => {
@@ -69,6 +70,13 @@ describe("copy", () => {
   });
   it("keeps jokes out of the confidential notice formal text", () => {
     expect(t("work.conf.body", "formal")).toContain("not authorized");
+  });
+  it("excludes public video filenames for every NDA confidential work", () => {
+    const confidentialWorks = WORKS.filter((w) => w.confidential);
+    expect(confidentialWorks.length).toBeGreaterThan(0);
+    for (const w of confidentialWorks) {
+      expect(w.file).toBeUndefined();
+    }
   });
 });
 

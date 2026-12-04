@@ -46,13 +46,22 @@ export const COPY = {
     formal: "Commercial studio spots, a US-market 9:16 multi-hook UGC campaign, photorealistic drama and 2D/3D animation — directed, generated and edited end to end.",
     masry: "إعلانات تجارية، حملة UGC للسوق الأمريكي بمقاس الموبايل 9:16، دراما واقعية وأنيميشن — كله إخراج وتوليد ومونتاج وتلوين وهندسة صوتية من الألف للياء."
   },
-  "work.conf.title": { formal: "Confidential institutional preview", masry: "تنبيه رسمي — عرض خاص للمشاهدة فقط" },
+  "work.conf.title": { formal: "Confidential institutional preview", masry: "تنبيه رسمي — عرض خاص محمي بـ NDA" },
   "work.conf.body": {
     formal:
-      "Films marked Confidential were produced at the Ministry of Awqaf AI Center. They are shown here strictly for portfolio review. I am not authorized to publish them — please do not download, record, re-upload or redistribute.",
+      "Films marked Confidential were produced at the Ministry of Awqaf AI Center. I am not authorized to publish or host downloadable files — full video files are intentionally excluded from public hosting and shown strictly via live screen-share during interviews.",
     masry:
-      "الأعمال المعلّمة بـ Confidential تم إنتاجها داخل مركز الذكاء الاصطناعي بوزارة الأوقاف، وهي معروضة هنا للمشاهدة وتقييم الأعمال فقط. غير مصرّح بنشرها أو تحميلها أو إعادة رفعها بأي شكل."
+      "الأعمال المعلّمة بـ Confidential تم إنتاجها داخل مركز الذكاء الاصطناعي بوزارة الأوقاف، وغير مصرّح بنشرها أو إتاحة تحميلها — ملفات الفيديو غير مرفوعة على الإنترنت نهائيًا والمشاهدة متاحة لايف في الإنترفيو فقط."
   },
+  "work.nda.badge": { formal: "NDA · PRIVATE INSTITUTIONAL PRODUCTION", masry: "سري · إنتاج حكومي محمي بـ NDA" },
+  "work.nda.heading": { formal: "Protected Ministry of Awqaf Production", masry: "عمل خاص بمركز الذكاء الاصطناعي بوزارة الأوقاف" },
+  "work.nda.desc": {
+    formal:
+      "Full video files are intentionally removed from public hosting so they can never be downloaded or redistributed. Live playback is available strictly via screen-share during verified interviews.",
+    masry:
+      "تم إزالة ملفات الفيديو بالكامل من الاستضافة العامة لحمايتها ومنع أي تحميل أو إعادة نشر — المشاهدة متاحة لايف فقط أثناء المقابلات الرسمية (Screen-Share)."
+  },
+  "work.nda.cta": { formal: "Request live interview preview →", masry: "اطلب مشاهدة لايف في الإنترفيو ←" },
   "work.empty": { formal: "Pick a clip from the bin.", masry: "اختار فيديو من القايمة اللي جنبها." },
 
   "code.title": { formal: "Production Software & AI Systems", masry: "الأنظمة والمشاريع التقيلة (تصفية النهائي)" },

@@ -12,10 +12,18 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
   const video = useRef<HTMLVideoElement>(null);
 
   const list = useMemo(() => WORKS.filter((w) => filter === "all" || w.cat === filter), [filter]);
-  const src = (w: Work) => (mediaBase ? `${mediaBase.replace(/\/$/, "")}/${w.file}` : asset(`/media/${w.file}`));
+  const isLocked = (w: Work) => Boolean(w.confidential || !w.file);
+  const src = (w: Work) => {
+    if (!w.file) return "";
+    return mediaBase ? `${mediaBase.replace(/\/$/, "")}/${w.file}` : asset(`/media/${w.file}`);
+  };
 
   function pick(w: Work) {
     setCurrent(w);
+    if (isLocked(w)) {
+      setStarted(false);
+      return;
+    }
     setStarted(true);
     requestAnimationFrame(() => video.current?.play().catch(() => {}));
   }
@@ -31,31 +39,38 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
         <div className="program">
           <div className={`program-stage${current.portrait ? " is-portrait" : ""}`}>
             <div className={`program-screen${current.portrait ? " portrait" : ""}`}>
-              {started ? (
-                <video
-                  ref={video}
-                  key={current.id}
-                  src={src(current)}
-                  poster={asset(`/posters/${current.poster}`)}
-                  controls
-                  playsInline
-                  autoPlay
-                  preload="metadata"
-                  {...(current.confidential
-                    ? { controlsList: "nodownload noremoteplayback", disablePictureInPicture: true, onContextMenu: (e: React.MouseEvent) => e.preventDefault() }
-                    : {})}
-                />
+              {isLocked(current) ? (
+                <div className="nda-stage">
+                  <img className="nda-poster" src={asset(`/posters/${current.poster}`)} alt="" />
+                  <div className="nda-lock">
+                    <span className="nda-badge">🔒 <T k="work.nda.badge" /></span>
+                    <h4><T k="work.nda.heading" /></h4>
+                    <p><T k="work.nda.desc" /></p>
+                    <a className="btn primary" href="#contact"><T k="work.nda.cta" /></a>
+                  </div>
+                </div>
+              ) : started ? (
+                <>
+                  <video
+                    ref={video}
+                    key={current.id}
+                    src={src(current)}
+                    poster={asset(`/posters/${current.poster}`)}
+                    controls
+                    playsInline
+                    autoPlay
+                    preload="metadata"
+                    controlsList="nodownload noremoteplayback"
+                    disablePictureInPicture
+                    onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
+                  />
+                  <div className="wm-corner" aria-hidden="true">Mahmoud Khalaf · khalaf780.github.io</div>
+                </>
               ) : (
                 <button type="button" className="poster-btn" onClick={() => pick(current)} aria-label={`Play ${current.title}`}>
                   <img src={asset(`/posters/${current.poster}`)} alt="" />
                   <span className="play-badge" aria-hidden="true">▶</span>
                 </button>
-              )}
-              {current.confidential && started && (
-                <div className="wm" aria-hidden="true">
-                  CONFIDENTIAL · Ministry of Awqaf AI Center
-                  <small>Viewing only. Not authorized for publication, download or redistribution.</small>
-                </div>
               )}
             </div>
           </div>
@@ -91,7 +106,7 @@ export function WorkBin({ mediaBase }: { mediaBase: string }) {
                   </span>
                   <span className="bin-text">
                     <b>{w.title}</b>
-                    <small>{w.catLabel} · {w.duration}{w.confidential ? " · Confidential" : ""}</small>
+                    <small>{w.catLabel} · {w.duration}{w.confidential ? " · 🔒 Interview Preview Only" : ""}</small>
                   </span>
                 </button>
               </li>
